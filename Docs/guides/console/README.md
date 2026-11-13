@@ -1,6 +1,6 @@
 # Guide d'utilisation de la console du cabinet
 
-**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 73 pages, version 1.2 du 2 novembre 2026).
+**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 96 pages, version 1.3 du 12 novembre 2026).
 
 | Fichier | Rôle |
 |---|---|
@@ -14,7 +14,9 @@
 
 ## Régénérer
 
-1. Une pile de démonstration doit tourner (console 3011, vitrine 3012, API 8010).
+1. Une pile de démonstration doit tourner (par défaut console 3011, vitrine 3012, API 8010 ;
+   sinon `CGA_CONSOLE`, `CGA_VITRINE` et `CGA_API`). La version 1.3 a été photographiée sur une
+   pile neuve réservée au guide (console 3071, vitrine 3052, API 8050).
 2. Refaire les captures :
 
        CGA_GUIDE_SESSIONS=/un/dossier/hors/du/depot python3 Docs/guides/console/captures.py
@@ -24,10 +26,14 @@
    facteur : il ne se versionne jamais (par défaut `.sessions/` à côté du script).
    Le limiteur de la pile retient 30 connexions par cinq minutes : le script ouvre une
    session par profil et la réutilise, ne le lancez pas en boucle.
-   Au premier passage sur une pile neuve, il dépose une demande sur la vitrine, ouvre
-   une prestation ponctuelle, rédige une offre de poste en brouillon et enrôle le second
-   facteur de la réviseure et du super administrateur (par le lien que la pile retient).
-   Il n'encaisse rien, ne prépare aucune DSF, ne consigne aucun dépôt.
+   Au premier passage sur une pile neuve, il pose les réglages de l'acquisition, dépose sur
+   le site une demande de création (frais réglés), la qualifie, émet la proforma, la fait
+   accepter et régler à 70 % (paiements d'essai), prend un rendez-vous en ligne, fixe un prix
+   et fait souscrire une adhésion en ligne, ouvre une prestation ponctuelle, saisit une
+   immobilisation, rédige une offre de poste en brouillon et enrôle le second facteur de la
+   réviseure, de l'administrateur et du super administrateur (par le lien que la pile retient).
+   Il ne prépare aucune DSF, ne consigne aucun dépôt et n'encaisse aucun honoraire : faites-le
+   tourner sur une pile qui lui est réservée.
    Il utilise Google Chrome (`CGA_NAVIGATEUR=chrome`) pour que les champs natifs (date,
    fichier) parlent français.
 3. Rendre le PDF :

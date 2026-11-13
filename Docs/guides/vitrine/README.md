@@ -1,11 +1,11 @@
 # Guide du site et de l'espace adhérent
 
 Guide d'utilisation pour les prospects et les adhérents : le site public (`erp-cga-vitrine`)
-et l'espace client (routes `(adherent)` de `erp-cga-console` : « Ma création » et « Mon espace »).
+et l'espace client (routes `(adherent)` de `erp-cga-console` : « Ma création », « Mon espace », « Mon entreprise »).
 
 | Fichier | Rôle |
 |---|---|
-| `Guide-utilisation-site-et-espace-adherent-CGA.pdf` | Le livrable (A4, 52 pages, version 1.2 du 2 novembre 2026) |
+| `Guide-utilisation-site-et-espace-adherent-CGA.pdf` | Le livrable (A4, 62 pages, version 1.3 du 12 novembre 2026) |
 | `guide-vitrine.html` | La source du guide (texte, mise en page, charte) |
 | `captures/*.png` | Les écrans réels, pris contre la pile de démonstration |
 | `captures.py` | Prend les captures, puis construit le PDF |
@@ -15,11 +15,14 @@ et l'espace client (routes `(adherent)` de `erp-cga-console` : « Ma création �
 ## Régénérer
 
 Depuis `erp-cga-plateforme`, avec la pile de démonstration lancée
-(vitrine 3012, console 3011, API 8010 ; adresses modifiables par `GUIDE_VITRINE`,
-`GUIDE_CONSOLE`, `GUIDE_API`) :
+(vitrine 3012, console 3011, API 8010 par défaut ; adresses modifiables par `GUIDE_VITRINE`,
+`GUIDE_CONSOLE`, `GUIDE_API` ; la version 1.3 a été prise sur 3042, 3061 et 8040) :
 
 ```sh
 python3 Docs/guides/vitrine/captures.py public adherent   # sans effet sur les données
+python3 Docs/guides/vitrine/captures.py creation          # écrit dans la base (une fois par pile neuve)
+python3 Docs/guides/vitrine/captures.py creation-suite    # idem, juste après « creation »
+python3 Docs/guides/vitrine/captures.py souscription complements   # écrivent aussi dans la base
 python3 Docs/guides/vitrine/captures.py pdf               # deux passes : sommaire numéroté
 ```
 
@@ -33,12 +36,22 @@ Le texte du PDF ne doit contenir aucun tiret cadratin.
 - **Limiteur : 30 connexions par 5 minutes pour toute la pile.** Chaque compte ouvre une
   seule session, gardée dans un fichier caché `.etat-*.json` à côté du script. Ces fichiers
   contiennent des témoins de session : ne les versionnez pas, supprimez-les après usage.
-- `creation`, `creation-suite`, `confirmation` et `souscription` **écrivent dans la base** :
-  demande fictive « EXEMPLE Awa », proposition, constat de caisse, compte client, pièce
-  spécimen, devis. À lancer une seule fois, sur une pile neuve, dans cet ordre :
-  `creation`, puis `creation-suite`. Les captures `c04`, `c07` et `c08` (prises avant le
-  règlement) ont été recadrées à la main le 19 octobre 2026.
-- Aucun paiement mobile money n'est déclenché : le règlement est constaté au guichet.
-- Sur cette pile, la boîte de recette de l'API (`/transverse/courriels`) rend une erreur 500
-  sans filtre : le script l'interroge gabarit par gabarit, et lit le lien de la proposition
-  dans la fiche du dossier côté cabinet.
+- `creation`, `creation-suite`, `souscription` et `complements` **écrivent dans la base** :
+  demande fictive « EXEMPLE Awa » avec ses frais de dossier, proposition émise par la
+  direction (b.mballa), première tranche de 70 %, compte client, pièce spécimen, prix de la
+  formule « Impôt libératoire », souscription payée, demande de domiciliation. À lancer une
+  seule fois, sur une pile neuve, dans cet ordre : `creation`, puis `creation-suite`.
+- **Prérequis** (pile neuve) : la règle des versements doit être fixée (frais CREATION
+  25 000 FCFA, seuil de démarrage 70 %), sinon le site ne demande aucun frais. Elle se fixe
+  par le super administrateur (h.kamga), session renforcée par le second facteur
+  (`PUT /souscription/versements/regle`), comme le scénario 00 de la recette du 10 novembre.
+- Les paiements sont validés d'office (mode démonstration ou période d'essai) : aucun argent
+  ne circule.
+- `complements` rend aussi le courriel « dossier ouvert » par le gabarit du serveur
+  (`erp-cga-backend/.venv`), et l'extrait de la proforma PDF.
+- Captures **non refaites** le 12 novembre 2026 : `p15-ma-demande-en-cours.png` et
+  `p16-ma-demande-livree.png` (page « Ma demande », inchangée depuis : il faudrait mener une
+  prestation juridique jusqu'à la relecture). Aucune capture ne montre le préavis ni la
+  suspension de l'espace : aucun adhérent de démonstration n'est dans ce cas.
+- Fichiers cachés à supprimer après usage (témoins et liens personnels) : `.etat-*.json`,
+  `.lien-proposition.txt`, `.courriel-dossier-ouvert.json`.
