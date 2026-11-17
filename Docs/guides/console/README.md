@@ -1,6 +1,6 @@
 # Guide d'utilisation de la console du cabinet
 
-**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 96 pages, version 1.3 du 12 novembre 2026).
+**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 98 pages, version 1.4 du 17 novembre 2026).
 
 | Fichier | Rôle |
 |---|---|
@@ -16,7 +16,11 @@
 
 1. Une pile de démonstration doit tourner (par défaut console 3011, vitrine 3012, API 8010 ;
    sinon `CGA_CONSOLE`, `CGA_VITRINE` et `CGA_API`). La version 1.3 a été photographiée sur une
-   pile neuve réservée au guide (console 3071, vitrine 3052, API 8050).
+   pile neuve réservée au guide (console 3071, vitrine 3052, API 8050). En version 1.4, seules les
+   captures 26 (association par code QR), 47 (pipeline et panneau « En attente du seuil de
+   démarrage ») et 57 (réglages de l'acquisition, dont la nouvelle 57a) ont été refaites, sur la
+   pile console 3121, vitrine 3112, API 8110, avec une création acceptée réglée à 40 %.
+   La clé et le code QR du second facteur sont floutés sur les captures (`masquer_cle`).
 2. Refaire les captures :
 
        CGA_GUIDE_SESSIONS=/un/dossier/hors/du/depot python3 Docs/guides/console/captures.py

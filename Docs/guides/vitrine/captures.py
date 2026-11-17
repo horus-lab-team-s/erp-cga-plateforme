@@ -525,7 +525,8 @@ def phase_creation_suite(nav) -> None:
         photo_de(p, 'input[name="identite_declaree"]', "c07-accord", marge_haut=60, hauteur=260, marge_cote=60)
         p.click("button.proforma__valider")
         calme(p, 2500)
-    photo_de(p, "dl.proforma__versements", "c08-regler-proposition", marge_haut=80, hauteur=560, marge_cote=60)
+    # 17 novembre 2026 : jusqu'au bouton de paiement, avec la phrase du seuil de démarrage.
+    photo_de(p, "dl.proforma__versements", "c08-regler-proposition", marge_haut=80, hauteur=485, marge_cote=60)
     texte = " ".join(p.locator("main.proforma").inner_text().split())
     total = int(re.sub(r"\D", "", re.search(r"Total de la procédure ([\d\s  ]+) FCFA", texte).group(1)))
     reste = int(re.sub(r"\D", "", re.search(r"Reste à payer ([\d\s  ]+) FCFA", texte).group(1)))
@@ -737,6 +738,29 @@ def phase_complements(nav) -> None:
         q.close()
         html.unlink()
         note("  ✓ c14-courriel-dossier-ouvert.png")
+    # 17 novembre 2026 : le courriel « Reçu de votre versement », celui de la première tranche.
+    recus = [m for m in courriels_retenus("versement.recu")
+             if m["destinataire"] == CLIENTE["courriel"] and "proforma" in m["contexte"].get("objet_du_versement", "")]
+    if recus and (serveur / ".venv/bin/python").exists():
+        recu = ICI / ".courriel-recu.json"
+        contexte = {k: v for k, v in recus[-1]["contexte"].items() if k != "pieces_jointes"}
+        recu.write_text(json.dumps({"code": "versement.recu", "contexte": contexte}, ensure_ascii=False))
+        html = ICI / ".courriel.html"
+        code = ("import json,sys; sys.path.insert(0,'.');"
+                "from app.contextes.transverse.adaptateurs.sortant.gabarits_courriel import gabarit, rendre;"
+                f"m=json.load(open({str(recu)!r})); r=rendre(gabarit(m['code']), m['contexte']);"
+                f"open({str(html)!r},'w').write(r.html.replace('cid:logo-cga', {(ICI / 'cga-logo-couleur.jpg').as_uri()!r}))")
+        subprocess.run([str(serveur / ".venv/bin/python"), "-c", code], cwd=serveur, check=True)
+        q = nav.new_page(viewport={"width": 720, "height": 900})
+        q.goto(html.as_uri())
+        q.wait_for_timeout(800)
+        hauteur = q.evaluate("() => Math.ceil(document.body.scrollHeight)")
+        q.screenshot(path=str(SORTIE / "c15-courriel-recu-versement.png"),
+                     clip={"x": 0, "y": 0, "width": 720, "height": min(hauteur, 824)})
+        q.close()
+        for f in (html, recu):
+            f.unlink(missing_ok=True)
+        note("  ✓ c15-courriel-recu-versement.png")
 
 
 # ── Phase 5 : le PDF ─────────────────────────────────────────────────────────────
@@ -797,11 +821,11 @@ def phase_pdf(_nav=None) -> None:
         if s[2] is None:
             suivant = next((t[2] for t in signets[k + 1:] if t[2]), pages)
             s[2] = max(suivant - 1, 1) if s[1].startswith("Partie") else suivant
-    pages = finir(final, PDF, pied="CGA Broad Range Consulting Group · Guide du site et de l'espace adhérent · v1.3",
+    pages = finir(final, PDF, pied="CGA Broad Range Consulting Group · Guide du site et de l'espace adhérent · v1.4",
                   polices=ICI / "polices", signets=[tuple(s) for s in signets],
                   metadonnees={"/Title": "Guide du site et de l'espace adhérent",
                                "/Author": "CGA Broad Range Consulting Group",
-                               "/Subject": "Version 1.3, 12 novembre 2026"})
+                               "/Subject": "Version 1.4, 17 novembre 2026"})
     for f in (temporaire, brouillon, final):
         f.unlink(missing_ok=True)
     note(f"  ✓ {PDF.name} : {pages} pages")

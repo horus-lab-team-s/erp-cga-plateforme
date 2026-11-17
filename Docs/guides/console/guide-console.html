@@ -103,7 +103,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
     <p class="couv-public">Pour le personnel du centre de gestion agréé : accueil et formalités, comptabilité, révision, fiscalité, paie, caisse, direction et administration.</p>
   </div>
   <div class="couv-avert">Les écrans reproduits ici ont été photographiés sur la plateforme réelle, avec des données de démonstration fictives. Les noms de personnes et d'entreprises sont inventés.</div>
-  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala</span><span class="couv-version">Version 1.3 · 12 novembre 2026</span></div>
+  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala</span><span class="couv-version">Version 1.4 · 17 novembre 2026</span></div>
 </section>
 
 <section class="sommaire">
@@ -182,19 +182,24 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <p>Le second facteur n'est <strong>pas demandé à la connexion</strong>. Il l'est au moment du geste sensible : l'écran affiche alors « … exige le second facteur ». Une fois le code saisi, la session reste <strong>renforcée quinze minutes</strong> : vous enchaînez les gestes sans retaper de code.</p>
 
 <h4>Associer votre application d'authentification (une seule fois)</h4>
-<p>Il vous faut sur votre téléphone une application d'authentification (Google Authenticator, Microsoft Authenticator, FreeOTP ou équivalent).</p>
+<p>Il vous faut sur votre téléphone une application d'authentification (Google Authenticator, Microsoft Authenticator, 2FAS, FreeOTP ou équivalent).</p>
 <ol>
   <li>Ouvrez un écran qui exige le second facteur (par exemple <span class="menu">Obligations fiscales</span>, bloc « Constater un dépôt »). Cliquez sur <span class="btn">Associer une application d'authentification</span>.</li>
-  <li>La console répond : « Un lien vient d'être envoyé à l'adresse de votre compte ». Ouvrez ce courriel <strong>dans le même navigateur</strong>, où vous êtes connecté. Le lien est valable trente minutes.</li>
-  <li>Sur la page « Associer une application d'authentification », <strong>préparez d'abord votre téléphone</strong>, puis cliquez sur <span class="btn">Afficher ma clé</span>.</li>
-  <li>Saisissez la clé dans l'application (ou touchez « Ouvrir dans l'application d'authentification » depuis le téléphone).</li>
-  <li>Tapez le premier code à six chiffres affiché par l'application, puis <span class="btn">Activer</span>. Le message « Second facteur activé. La session est renforcée pour quinze minutes. » confirme l'association.</li>
+  <li>La console répond : « Un lien vient d'être envoyé à l'adresse de votre compte (pensez aux indésirables). Ouvrez-le de préférence sur cet ordinateur : un code QR s'affichera, à scanner avec le téléphone. Il est valable trente minutes. » Le courriel s'intitule « Confirmez l'association de votre application d'authentification » ; cliquez sur <span class="btn">Afficher ma clé</span>.</li>
+  <li>Si le lien s'ouvre dans un navigateur où vous n'êtes pas connecté (sur le téléphone, par exemple), la console vous demande d'abord de vous connecter, puis vous ramène <strong>directement à la page de la clé</strong>. Le courriel le rappelle. C'est vrai de toute page protégée : après la connexion, vous revenez à la page que vous aviez demandée.</li>
+  <li>Sur la page « Associer une application d'authentification », <strong>préparez d'abord votre téléphone</strong>, puis cliquez sur <span class="btn">Afficher ma clé</span>. Un <strong>code QR</strong> s'affiche, une seule fois, avec trois étapes numérotées :
+    <ol>
+      <li>Dans l'application du téléphone, choisissez « Ajouter un compte » puis « Scanner un code QR », et visez le code. L'application ajoute le compte « CGA Broad Range ».</li>
+      <li>En secours, si le scan est impossible : saisissez la clé affichée sous le code QR à la main, en choisissant le type « basé sur le temps », ou, si la page est ouverte sur le téléphone, touchez le lien « Ouvrir dans l'application d'authentification ».</li>
+      <li>Saisissez le code à six chiffres que l'application affiche maintenant dans <strong>Code à six chiffres</strong>, puis <span class="btn">Activer</span>. Le code change toutes les trente secondes : prenez celui qui est affiché au moment où vous validez. Le message « Second facteur activé. La session est renforcée pour quinze minutes. » confirme l'association.</li>
+    </ol>
+  </li>
 </ol>
 <div class="deux">
 <figure><img src="captures/26a-associer.png" alt="Associer"><figcaption><span class="rep">1</span>Le bouton d'association, sous le geste qui l'exige.</figcaption></figure>
-<figure><img src="captures/26b-lien-envoye.png" alt="Lien envoyé"><figcaption><span class="rep">1</span>Le lien part à l'adresse du compte.</figcaption></figure>
-<figure><img src="captures/26c-afficher-la-cle.png" alt="Afficher ma clé"><figcaption><span class="rep">1</span>La clé ne s'affiche qu'une fois.</figcaption></figure>
-<figure><img src="captures/26d-cle-et-code.png" alt="Clé et code"><figcaption><span class="rep">1</span>La clé (masquée sur cette capture) <span class="rep">2</span>Premier code <span class="rep">3</span>Activer</figcaption></figure>
+<figure><img src="captures/26b-lien-envoye.png" alt="Lien envoyé"><figcaption><span class="rep">1</span>Le lien part à l'adresse du compte : ouvrez-le de préférence sur l'ordinateur.</figcaption></figure>
+<figure><img src="captures/26c-afficher-la-cle.png" alt="Afficher ma clé"><figcaption><span class="rep">1</span>Afficher ma clé : le code QR ne s'affiche qu'une fois.</figcaption></figure>
+<figure><img src="captures/26d-cle-et-code.png" alt="Code QR, clé et code"><figcaption><span class="rep">1</span>Le code QR à scanner <span class="rep">2</span>La clé, en secours (tous deux floutés sur cette capture) <span class="rep">3</span>Code à six chiffres <span class="rep">4</span>Activer</figcaption></figure>
 </div>
 <div class="piege"><p>La clé ne protège votre compte qu'après la saisie du premier code. Si la page se ferme avant, rien n'est perdu ni bloqué : redemandez l'association, un nouveau lien vous est envoyé. Ne conservez la clé nulle part ailleurs que dans l'application.</p></div>
 
@@ -204,7 +209,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li>Cliquez sur <span class="btn">Renforcer la session</span>. Le formulaire du geste apparaît.</li>
 </ol>
 <figure><img src="captures/28b-code-du-second-facteur.png" alt="Saisie du code"><figcaption><span class="rep">1</span>Code à six chiffres <span class="rep">2</span>Renforcer la session. Le geste (ici, consigner un dépôt) s'ouvre ensuite.</figcaption></figure>
-<div class="note"><p>Si tous vos codes sont refusés, vérifiez l'heure de votre téléphone : un décalage de plus d'une minute invalide les codes. Téléphone perdu ou changé : voir chapitre 19, « Retirer le second facteur d'un collègue ».</p></div>
+<div class="note"><p>À l'activation, un code refusé affiche « Code refusé. Vérifiez que la clé a bien été saisie dans l'application, et que l'heure du téléphone est à l'heure. » : contrôlez la clé (ou scannez de nouveau le code QR) et réglez l'heure du téléphone en automatique. Si, plus tard, tous vos codes sont refusés, vérifiez l'heure de votre téléphone : un décalage de plus d'une minute invalide les codes. Téléphone perdu ou changé : voir chapitre 19, « Retirer le second facteur d'un collègue ».</p></div>
 
 <!-- ═════════════════════════════════════════════════════════════════════ -->
 <h2 id="c-reperes"><span class="num">3</span>Se repérer dans la console</h2>
@@ -351,9 +356,10 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <ol>
   <li>Le client accepte la proforma en ligne. Il règle ensuite, en une fois ou en plusieurs tranches, par mobile money (opérateur Tara) ou au guichet du cabinet, où la caisse constate le versement (chapitre 14).</li>
   <li>Le panneau <strong>Versements</strong> de la fiche affiche les frais de traitement versés, le total de la proforma (les frais en sont déduits), ce qui est payé, le reste à payer et le <strong>démarrage</strong> : « seuil de 70 % atteint » quand le dossier peut démarrer. Une fois tout réglé, le titre devient « Versements · soldé ».</li>
-  <li>Au seuil, le dossier de création s'ouvre automatiquement : le panneau <strong>Règlement</strong> l'annonce (« Dossier de formalité ouvert pour … ») avec le lien pour suivre l'immatriculation, et le client reçoit son lien de suivi par courriel.</li>
+  <li>À chaque somme reçue (frais de traitement, tranche, pénalité, trop-perçu), par mobile money ou au guichet, le client reçoit un courriel « Reçu de votre versement de … FCFA » avec le reçu en PDF : pour une tranche, il y lit ce qu'il a versé à ce jour et le reste à régler. Le courriel part à l'adresse donnée dans la demande ; sans adresse, aucun reçu n'est envoyé par courriel.</li>
+  <li>Tant que le seuil n'est pas atteint, la création figure dans le panneau « En attente du seuil de démarrage » du pipeline de création. Au seuil, le dossier de création s'ouvre automatiquement : le panneau <strong>Règlement</strong> l'annonce (« Dossier de formalité ouvert pour … ») avec le lien pour suivre l'immatriculation, et le client reçoit son lien de suivi par courriel.</li>
 </ol>
-<div class="note"><p>Les frais de traitement, le seuil de démarrage et les montants par défaut des pénalités sont réglés par le super administrateur (chapitre 19, « Réglages de l'acquisition »). Sans règle, il n'y a pas de frais et tout se règle avant le démarrage.</p></div>
+<div class="note"><p>Les frais de traitement, le seuil de démarrage et les montants par défaut des pénalités sont réglés par le super administrateur (chapitre 19, « Réglages de l'acquisition »). Sans règle enregistrée, le site ne demande pas de frais de traitement et le seuil par défaut du cabinet s'applique : le dossier démarre à 70 % du total versé.</p></div>
 
 <h3 id="s-penalites">Appliquer une pénalité de retard</h3>
 <div class="fiche"><dt>À quoi ça sert</dt><dd>Facturer au client un retard qui lui est imputable : statuts non validés dans le délai, originaux non retirés, proforma expirée à réémettre, autre retard. Rien ne s'inflige seul : l'écran <span class="menu">Retards</span> signale, un responsable décide.</dd><dt>Qui</dt><dd>Chargé de formalités et direction appliquent ; seul le super administrateur lève une pénalité.</dd></div>
@@ -391,9 +397,10 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 
 <h3 id="s-pipeline">Suivre une création d'entreprise</h3>
 <div class="fiche"><dt>Qui</dt><dd>Chargé de formalités ; la direction lit les créations et convertit un dossier livré.</dd></div>
-<figure><img src="captures/47-pipeline-de-creation.png" alt="Pipeline de création"><figcaption><span class="rep">1</span>Ouvrir un dossier de création à la main. Les colonnes suivent les étapes : qualification, constitution, au guichet, immatriculation, à livrer ; dessous, les dossiers convertis et abandonnés.</figcaption></figure>
+<figure><img src="captures/47-pipeline-de-creation.png" alt="Pipeline de création"><figcaption><span class="rep">1</span>Ouvrir un dossier de création à la main <span class="rep">2</span>Une création vendue en attente du seuil de démarrage (versé 202 000 FCFA sur 505 000, seuil 353 500 FCFA). Les colonnes suivent les étapes : qualification, constitution, au guichet, immatriculation, à livrer ; dessous, les dossiers convertis et abandonnés.</figcaption></figure>
 <ol>
-  <li>Ouvrez <span class="menu">Création d'entreprise</span>. Chaque carte dit depuis quand le dossier est immobile et ce qui manque (« Elle attend votre réponse », « Délai du guichet dépassé », « 3 pièces manquantes »).</li>
+  <li>Ouvrez <span class="menu">Création d'entreprise</span>. Au-dessus des colonnes, le panneau <strong>En attente du seuil de démarrage</strong> liste chaque création dont la proforma est acceptée mais dont le seuil n'est pas encore atteint : nom du client, téléphone, versé sur le total, seuil (en FCFA et en pourcentage) et date d'acceptation (« acceptée le … »). Le nom ouvre la fiche de la demande si votre rôle lit les demandes. Dès que le seuil est atteint, la création quitte ce panneau et son dossier entre dans les colonnes. Quand aucune règle de versement n'est enregistrée, une alerte « Aucune règle de versement n'est fixée. » indique que le seuil par défaut du cabinet s'applique (70 %), que le site ne demande pas encore de frais de traitement, et renvoie aux « Réglages de l'acquisition ». Le panneau n'apparaît pas quand aucune création n'attend et qu'une règle est enregistrée.</li>
+  <li>Dans les colonnes, chaque carte dit depuis quand le dossier est immobile et ce qui manque (« Elle attend votre réponse », « Délai du guichet dépassé », « 3 pièces manquantes »).</li>
   <li>Ouvrez un dossier. <strong>Ce qui bloque</strong> donne le diagnostic du jour.</li>
   <li>Dans <strong>Pièces de constitution</strong>, pour chaque pièce reçue : joignez le document (<span class="btn">Choisir un fichier</span>), indiquez comment il est arrivé (par WhatsApp, au guichet, par courriel), puis <span class="btn">Marquer reçue</span>. Une pièce réclamée par le guichet et absente de la liste s'ajoute en bas de la liste.</li>
   <li>Quand l'étape est remplie, <span class="btn">Passer à « … »</span> (un cran à la fois), avec un commentaire facultatif. L'abandon reste toujours possible, avec son motif (<span class="btn">Abandonner le dossier</span>).</li>
@@ -692,7 +699,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li>Ouvrez <span class="menu">Caisse</span>. Le sous-titre résume ce qui reste à constater ; deux compteurs donnent le montant <strong>À encaisser</strong> et l'<strong>Encaissé</strong>.</li>
   <li><strong>À encaisser</strong> liste les clients qui ont accepté leur proposition (création, prestation), ainsi que les frais de traitement et les pénalités dus (« Pénalité · rendez-vous manqué », « Pénalité · retard »). <strong>Honoraires des adhérents</strong> liste ce qui est exigible, le retard d'abord.</li>
   <li>Sur la ligne du versement reçu, saisissez la <strong>référence du reçu</strong> (ou du virement). Pour une proforma réglée en tranches, indiquez le <strong>montant reçu</strong> ; laissé vide, il vaut tout le reste. Cochez « J'ai constaté ce versement », puis <span class="btn">Encaisser</span>.</li>
-  <li>Une annonce confirme l'encaissement (« Versement constaté »). Dès que le seuil de démarrage est atteint, le dossier de création s'ouvre, sans autre geste. Pour des honoraires, la ligne de l'adhérent change d'état et il reçoit son reçu.</li>
+  <li>Une annonce confirme l'encaissement (« Versement constaté »). Dès que le seuil de démarrage est atteint, le dossier de création s'ouvre, sans autre geste. Pour un versement sur une demande (frais de traitement, tranche, pénalité), le client reçoit aussitôt par courriel le « Reçu de votre versement de … FCFA », PDF joint. Pour des honoraires, la ligne de l'adhérent change d'état et il reçoit son reçu.</li>
 </ol>
 <figure><img src="captures/50c-a-encaisser.png" alt="À encaisser"><figcaption>Le solde d'une création à encaisser : déjà payé 353 500 FCFA sur 505 000, dossier engagé. <span class="rep">1</span>Encaisser, après la référence, le montant éventuel et la case de constat. Dessous, les honoraires des adhérents, le retard d'abord, chacun avec sa référence du reçu, sa case de constat et son bouton Encaisser.</figcaption></figure>
 <div class="piege"><p>Ne cochez « J'ai constaté le versement » qu'une fois l'argent réellement reçu et compté. Un paiement Tara notifié par l'opérateur ne s'encaisse pas au guichet : il se rapproche seul.</p></div>
@@ -813,7 +820,8 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <tr><td>Avis de pénalité</td><td>Pénalité de retard appliquée sur la demande (chapitre 5)</td><td>Courriel avec l'explication rédigée par le responsable.</td></tr>
   <tr><td>Relances d'honoraires</td><td>Travail automatique, par paliers (chapitre 14)</td><td>Courriel avec le lien vers « Mes honoraires » ; bandeau de préavis dans l'espace.</td></tr>
   <tr><td>Rappel de rendez-vous et lien de visioconférence</td><td>Rendez-vous de création (chapitre 5)</td><td>Courriel, la veille du rendez-vous et à la pose du lien.</td></tr>
-  <tr><td>Reçu de règlement</td><td>Encaissement en caisse ou paiement Tara</td><td>Dans son espace et par courriel.</td></tr>
+  <tr><td>Reçu de versement (PDF)</td><td>Chaque somme reçue sur une demande : frais de traitement, tranche de la proforma, pénalité, trop-perçu (paiement Tara ou encaissement en caisse)</td><td>Courriel « Reçu de votre versement de … FCFA », reçu PDF joint : montant, objet, versé à ce jour et reste à régler pour une tranche. Envoyé une seule fois par versement, à l'adresse donnée dans la demande.</td></tr>
+  <tr><td>Reçu de règlement des honoraires</td><td>Encaissement en caisse ou paiement Tara des honoraires</td><td>Dans son espace et par courriel.</td></tr>
   <tr><td>Avis par courriel</td><td>Chaque geste du cabinet : honoraires réglés, quittance vérifiée ou refusée (avec le motif)</td><td>Courriel et notification dans l'espace.</td></tr>
   <tr><td>Lien de suivi de création</td><td>Ouverture du dossier de création</td><td>Courriel d'ouverture ; à redonner depuis le dossier (chapitre 5).</td></tr>
   <tr><td>Documents du dossier de création</td><td>Pièces versées par la juriste (statuts, attestations…)</td><td>Dans l'espace de la cliente, en aperçu ou en téléchargement, avec leur provenance.</td></tr>
@@ -929,17 +937,20 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 
 <h3 id="s-reglages">Les réglages de l'acquisition</h3>
 <div class="fiche"><dt>À quoi ça sert</dt><dd>Fixer les règles d'argent et de délai du parcours commercial : frais de traitement versés à la soumission d'une demande, seuil de démarrage, pénalités, délais de la création.</dd><dt>Qui</dt><dd>Super administrateur, session renforcée par le second facteur, avec un motif d'au moins dix caractères. Chaque réglage entre au journal d'audit.</dd></div>
-<figure><img src="captures/57-reglages-de-l-acquisition.png" alt="Réglages de l'acquisition"><figcaption><span class="rep">1</span>Frais de traitement d'une création d'entreprise <span class="rep">2</span>Seuil de démarrage <span class="rep">3</span>Pénalité d'un rendez-vous manqué</figcaption></figure>
+<figure><img src="captures/57-reglages-de-l-acquisition.png" alt="Réglages de l'acquisition"><figcaption><span class="rep">1</span>Code du second facteur, en haut de l'écran <span class="rep">2</span>La règle en vigueur (ou le seuil par défaut) <span class="rep">3</span>« Comment cela fonctionne »</figcaption></figure>
 <ol>
   <li>Ouvrez <span class="menu">Réglages de l'acquisition</span>, dans le groupe Administration du menu.</li>
-  <li>Panneau <strong>Frais de traitement et seuil de démarrage</strong> : pour chaque service (création d'entreprise, adhésion au centre, prestation ponctuelle, domiciliation, formation, autre demande), le montant des frais de traitement en FCFA ; laissé vide, le service n'en demande pas. Les frais versés sont déduits ensuite du total de la proforma, même s'ils ont été versés plusieurs fois.</li>
-  <li><strong>Seuil de démarrage</strong> : la part du total, en pourcentage, à partir de laquelle le dossier démarre (100 % sans règle : tout se règle avant le démarrage).</li>
+  <li>En haut de l'écran, l'encadré « Régler les frais, le seuil de démarrage, les pénalités et les délais exige le second facteur. » : saisissez le <strong>Code à six chiffres</strong>, puis <span class="btn">Renforcer la session</span>. L'encadré disparaît tant que la session est renforcée (quinze minutes).</li>
+  <li>Panneau <strong>Frais de traitement et seuil de démarrage</strong> : deux notes l'ouvrent. La première donne la règle en vigueur (« Règle en vigueur : le dossier démarre à 70 % du total versé. ») ou, si aucune règle n'est enregistrée, le seuil par défaut du cabinet (démarrage à 70 % du total versé, aucun frais de traitement demandé par le site). La seconde, « Comment cela fonctionne », résume le parcours : le client règle les frais de traitement à sa demande sur le site (ils sont ensuite déduits de la proforma) ; après l'acceptation de la proforma, il verse par tranches ; dès que le seuil est atteint, le dossier de création s'ouvre et entre au pipeline de création ; avant, il figure dans le panneau « En attente du seuil de démarrage » du pipeline ; chaque versement lui envoie un reçu par courriel.</li>
+  <li><strong>Frais de traitement · …</strong> (FCFA, vide : aucun ; demandés au client dès sa demande sur le site) : pour chaque service (création d'entreprise, adhésion au centre, prestation ponctuelle, domiciliation, formation, autre demande), le montant des frais de traitement ; laissé vide, le service n'en demande pas. Les frais versés sont déduits ensuite du total de la proforma, même s'ils ont été versés plusieurs fois.</li>
+  <li><strong>Seuil de démarrage</strong> (% du total versé ; 70 % par défaut : le dossier entre au pipeline à ce seuil) : la part du total à partir de laquelle le dossier démarre.</li>
   <li><strong>Pénalité d'un rendez-vous manqué</strong> et <strong>pénalités par défaut</strong> pour chaque motif de retard (validation des statuts, retrait des originaux, proforma expirée à réémettre, autre retard). Vide : le montant se saisit au cas par cas.</li>
-  <li>Saisissez le <strong>motif</strong>, puis <span class="btn">Enregistrer la règle</span>. Le rappel en tête du panneau devient « Le dossier démarre à 70 % du total versé ».</li>
+  <li>Saisissez le <strong>motif</strong>, puis <span class="btn">Enregistrer la règle</span>. La note en tête du panneau devient « Règle en vigueur : le dossier démarre à … % du total versé. »</li>
   <li>Panneau <strong>Délais de la création</strong> : le nombre de jours accordé pour la rédaction des statuts par le cabinet (depuis l'étape « Constitution »), pour leur validation et leur signature par le client (depuis leur transmission) et pour le retrait des originaux (depuis l'étape « Remise »). Motif, puis <span class="btn">Enregistrer les délais</span>. Sans délai fixé, rien n'est suivi ni signalé.</li>
 </ol>
+<figure><img src="captures/57a-frais-et-seuil.png" alt="Frais et seuil"><figcaption><span class="rep">1</span>Frais de traitement d'une création d'entreprise <span class="rep">2</span>Seuil de démarrage <span class="rep">3</span>Pénalité d'un rendez-vous manqué</figcaption></figure>
 <figure><img src="captures/57b-delais-de-la-creation.png" alt="Délais de la création"><figcaption>Le bas des pénalités par défaut, puis les délais de la création. <span class="rep">1</span>Enregistrer les délais</figcaption></figure>
-<div class="piege"><p>Cet écran ne présente pas lui-même la saisie du code du second facteur. Renforcez d'abord la session depuis <span class="menu">Matrice des rôles</span> (champ « Code à six chiffres », puis <span class="btn">Renforcer la session</span>), puis revenez aux réglages dans le quart d'heure. Sinon, l'enregistrement est refusé avec le message « Ce geste exige le second facteur : renforcez la session… ».</p></div>
+<div class="piege"><p>Sans session renforcée, l'enregistrement est refusé. Si le super administrateur n'a pas encore associé d'application d'authentification, l'encadré du haut propose <span class="btn">Associer une application d'authentification</span> (chapitre 2).</p></div>
 <div class="note"><p>Le site public annonce aussitôt les frais de traitement fixés : le visiteur les règle à l'envoi de sa demande (par mobile money, ou au cabinet).</p></div>
 
 <h3 id="s-referentiel">Le référentiel et les règles</h3>
@@ -963,14 +974,15 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <div class="court"><h4>Je me suis trompé dans une écriture validée.</h4><p>Contre-passez-la avec un motif, puis saisissez l'écriture juste. Il n'existe pas de suppression. Si le mois est déjà transmis, datez la correction dans un mois ouvert.</p></div>
 <div class="court"><h4>La déclaration de TVA reste « fermée jusqu'à transmission ».</h4><p>Le mois n'a pas été transmis au réviseur. Passez par <span class="menu">Clôture mensuelle</span>, puis <span class="btn">Transmettre au réviseur</span>.</p></div>
 <div class="court"><h4>Une facture ne veut pas se comptabiliser.</h4><p>Elle porte une anomalie bloquante. Demandez la facture rectificative (pièces attendues) ou faites écarter le constat par le réviseur, avec un motif.</p></div>
-<div class="court"><h4>Mes codes du second facteur sont refusés.</h4><p>Réglez l'heure du téléphone en automatique. Si l'application a été perdue, l'administrateur retire votre second facteur et vous en associez un nouveau.</p></div>
+<div class="court"><h4>Mes codes du second facteur sont refusés.</h4><p>Réglez l'heure du téléphone en automatique. À l'activation, vérifiez aussi la clé : scannez le code QR plutôt que de recopier la clé à la main. Si l'application a été perdue, l'administrateur retire votre second facteur et vous en associez un nouveau.</p></div>
 <div class="court"><h4>La saisie, la déclaration ou la DSF d'un dossier sont refusées alors que tout est prêt.</h4><p>Le dossier est probablement « Bloqué » pour retard d'honoraires. Le bandeau du portefeuille le dit. Il faut un règlement, ou une grâce accordée par le super administrateur.</p></div>
 <div class="court"><h4>La plateforme envoie-t-elle les déclarations à la DGI ou à la CNPS ?</h4><p>Non. Elle prépare les montants et les fichiers au format attendu ; le dépôt se fait sur les portails officiels, puis se consigne dans la plateforme avec l'accusé.</p></div>
 <div class="court"><h4>Sans la lecture automatique, puis-je travailler ?</h4><p>Oui. Toutes les tâches se font à la main, dans les mêmes écrans. L'agent, quand il est configuré, ne fait que proposer.</p></div>
 <div class="court"><h4>Un client dit avoir payé par mobile money mais rien n'apparaît.</h4><p>Regardez <strong>Paiements Tara non rattachés</strong> dans la caisse. S'il y figure, retrouvez le règlement et constatez-le sous la référence de l'opérateur. Sinon, demandez au client sa référence de transaction.</p></div>
 <div class="court"><h4>Un adhérent dit que son espace ne lui montre plus que ses honoraires.</h4><p>Son espace est suspendu pour impayé (chapitre 14). Il se rouvre dès le règlement des échéances les plus anciennes, ou par une grâce accordée par le super administrateur. Le cabinet, lui, continue de traiter le dossier tant que le retard toléré n'est pas dépassé.</p></div>
 <div class="court"><h4>Un client a payé ses frais de traitement, mais sa demande n'apparaît pas dans « Dossiers en cours ».</h4><p>Une demande payée quitte la file : cherchez-la sous <strong>Créations payées</strong>, plus bas sur le même écran, et ouvrez sa fiche pour voir si le dossier de création s'est ouvert. Une demande prise en rendez-vous se retrouve aussi dans <span class="menu">Rendez-vous</span>.</p></div>
-<div class="court"><h4>Le super administrateur ne peut pas enregistrer un réglage.</h4><p>Le réglage exige une session renforcée. Saisissez le code du second facteur sur <span class="menu">Matrice des rôles</span>, puis recommencez dans le quart d'heure.</p></div>
+<div class="court"><h4>Une création acceptée et en partie payée n'apparaît pas dans les colonnes du pipeline.</h4><p>Son seuil de démarrage n'est pas encore atteint : elle figure dans le panneau <strong>En attente du seuil de démarrage</strong>, au-dessus des colonnes, avec ce qui est versé et le seuil. Son dossier entre au pipeline dès que le seuil est atteint (70 % du total par défaut).</p></div>
+<div class="court"><h4>Le super administrateur ne peut pas enregistrer un réglage.</h4><p>Le réglage exige une session renforcée. Saisissez le code du second facteur dans l'encadré en haut de l'écran « Réglages de l'acquisition », puis <span class="btn">Renforcer la session</span>, et enregistrez dans le quart d'heure.</p></div>
 <div class="court"><h4>Le lien « Retour au site » ne mène pas au site.</h4><p>Signalez-le à l'administrateur : l'adresse du site est un réglage de la plateforme (voir l'annexe).</p></div>
 
 <!-- ═════════════════════════════════════════════════════════════════════ -->
@@ -1016,7 +1028,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <h3 id="s-limites">Annexe : ce qui reste manuel ou partiel</h3>
 <p>Ce récapitulatif reprend les encadrés jaunes du guide, pour que le personnel sache d'emblée ce qui se fait hors de la plateforme.</p>
 <table>
-  <tr><th style="width:52mm">Sujet</th><th>État au 12 novembre 2026</th></tr>
+  <tr><th style="width:52mm">Sujet</th><th>État au 17 novembre 2026</th></tr>
   <tr><td>Dépôt TVA, CNPS, DSF</td><td>Manuel sur les portails officiels ; la plateforme prépare et consigne l'accusé, elle ne transmet pas.</td></tr>
   <tr><td>Référentiel</td><td>17 paramètres sur 67 à valider par le fiscaliste ; paie et rapports signalent les lignes concernées.</td></tr>
   <tr><td>Lecture automatique (Claude ou ChatGPT)</td><td>Optionnelle ; le fournisseur est choisi par le cabinet à l'installation ; sans clé d'API, saisie et analyse à la main.</td></tr>
@@ -1029,7 +1041,6 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <tr><td>Documents à échéance</td><td>Durées de validité du catalogue « à valider » ; durée de l'attestation CNPS non établie (date recopiée du document).</td></tr>
   <tr><td>Conformité du centre</td><td>Professionnels du centre déclarés au référentiel par l'exploitant, pas dans la console.</td></tr>
   <tr><td>Lien « Retour au site »</td><td>Sur la pile de démonstration, l'adresse du site configurée ne répond pas (réglage de l'adresse du site à corriger par l'exploitant).</td></tr>
-  <tr><td>Réglages de l'acquisition</td><td>Pas de saisie du code du second facteur sur l'écran : renforcer la session depuis la matrice des rôles.</td></tr>
 </table>
 
 </body>

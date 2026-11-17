@@ -141,9 +141,13 @@ def voulu(nom: str) -> bool:
 
 
 def masquer_cle(page: Page) -> None:
-    """La clé du second facteur ne figure jamais en clair sur une capture."""
-    page.evaluate("""() => { for (const n of document.querySelectorAll('p')) {
-        if (/^([A-Z2-7]{4} ){3,}[A-Z2-7]{1,4}$/.test(n.textContent.trim())) n.textContent = 'XXXX XXXX XXXX XXXX XXXX XXXX XXXX XXXX'; } }""")
+    """La clé du second facteur et son code QR ne figurent jamais lisibles sur une capture :
+    ils sont floutés (17 novembre 2026 : la page montre désormais un code QR)."""
+    page.evaluate("""() => {
+        for (const n of document.querySelectorAll('p')) {
+          if (/^([A-Z2-7]{4} ){3,}[A-Z2-7]{1,4}$/.test(n.textContent.trim())) {
+            n.style.filter = 'blur(6px)'; n.classList.add('cga-cle'); } }
+        for (const i of document.querySelectorAll('img[alt^="Code QR"]')) i.style.filter = 'blur(6px)'; }""")
 
 
 def lien_d_enrolement(courriel: str) -> str | None:
@@ -235,8 +239,8 @@ def enroler(navigateur, profil: str, chemin: str, prefixe: str | None) -> None:
     page.locator('input[name="code"]').fill(code_totp(secret))
     if prefixe and voulu(prefixe):
         prendre(page, f"{prefixe}d-cle-et-code", [
-            (page.get_by_text("XXXX XXXX"), 1), (page.locator('input[name="code"]'), 2),
-            (page.get_by_role("button", name="Activer"), 3)])
+            (page.locator('img[alt^="Code QR"]'), 1), (page.locator(".cga-cle"), 2),
+            (page.locator('input[name="code"]'), 3), (page.get_by_role("button", name="Activer"), 4)], plein=True)
     page.get_by_role("button", name="Activer").click()
     page.wait_for_timeout(2500)
     print(f"  · second facteur enrôlé : {profil}")
@@ -401,6 +405,14 @@ def superadmin_reglages(nav) -> None:
     enroler(nav, "superadmin", "/roles", None)
     ctx = contexte(nav, "superadmin")
     page = ctx.new_page()
+    aller(page, "/acquisition")
+    with Bloc("57 porte"):
+        # 17 novembre 2026 : l'écran avant le renforcement, avec la porte du second facteur
+        # en haut et les deux notes (règle en vigueur ou par défaut, « Comment cela fonctionne »).
+        code = page.locator('input[name="code"]:not([type=hidden])')
+        if voulu("57") and code.count():
+            notes = panneau(page, "Frais de traitement et seuil").locator(".versements__note")
+            prendre(page, "57-reglages-de-l-acquisition", [(code, 1), (notes.nth(0), 2), (notes.nth(1), 3)])
     aller(page, "/comptes")
     renforcer_ici(page, "superadmin")
     aller(page, "/acquisition")
@@ -416,7 +428,7 @@ def superadmin_reglages(nav) -> None:
             frais.locator('[name="motif"]').fill("Frais et seuil arrêtés par la direction le 12/11/2026.")
             if voulu("57"):
                 voir(page, frais)
-                prendre(page, "57-reglages-de-l-acquisition", [
+                prendre(page, "57a-frais-et-seuil", [
                     (frais.locator('[name="frais_CREATION"]'), 1), (frais.locator('[name="seuil_demarrage_pourcent"]'), 2),
                     (frais.locator('[name="penalite_rendez_vous"]'), 3)])
             frais.get_by_role("button", name="Enregistrer la règle").click()
@@ -433,9 +445,13 @@ def superadmin_reglages(nav) -> None:
                 prendre(page, "57b-delais-de-la-creation", [(delais.get_by_role("button", name="Enregistrer les délais"), 1)])
             delais.get_by_role("button", name="Enregistrer les délais").click()
             page.wait_for_timeout(2500)
-        if voulu("57") and not (SORTIE / "57-reglages-de-l-acquisition.png").exists():
+        if voulu("57") and not (SORTIE / "57a-frais-et-seuil.png").exists():
             aller(page, "/acquisition")
-            prendre(page, "57-reglages-de-l-acquisition")
+            frais = panneau(page, "Frais de traitement et seuil")
+            voir(page, frais.locator('[name="frais_CREATION"]').locator(".."))
+            prendre(page, "57a-frais-et-seuil", [
+                (frais.locator('[name="frais_CREATION"]'), 1), (frais.locator('[name="seuil_demarrage_pourcent"]'), 2),
+                (frais.locator('[name="penalite_rendez_vous"]'), 3)])
     ctx.close()
 
 
@@ -882,7 +898,11 @@ def clientele(nav) -> None:
     with Bloc("47-48 création"):
         if voulu("47"):
             aller(page, "/creation-entreprise")
-            prendre(page, "47-pipeline-de-creation", [(page.get_by_text("Ouvrir un dossier de création").first, 1)])
+            # 17 novembre 2026 : le panneau « En attente du seuil de démarrage » (repère 2) ne
+            # paraît qu'avec une création acceptée sous son seuil, ou sans règle enregistrée.
+            prendre(page, "47-pipeline-de-creation", [
+                (page.get_by_text("Ouvrir un dossier de création").first, 1),
+                (panneau(page, "En attente du seuil de démarrage").locator("a, strong").first, 2)])
         if voulu("48"):
             aller(page, "/creation-entreprise")
             page.locator('a[href*="/creation-entreprise/"]', has_text="TECHNO SERVICES").first.click()

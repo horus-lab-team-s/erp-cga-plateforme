@@ -5,7 +5,7 @@ et l'espace client (routes `(adherent)` de `erp-cga-console` : « Ma création �
 
 | Fichier | Rôle |
 |---|---|
-| `Guide-utilisation-site-et-espace-adherent-CGA.pdf` | Le livrable (A4, 62 pages, version 1.3 du 12 novembre 2026) |
+| `Guide-utilisation-site-et-espace-adherent-CGA.pdf` | Le livrable (A4, 64 pages, version 1.4 du 17 novembre 2026) |
 | `guide-vitrine.html` | La source du guide (texte, mise en page, charte) |
 | `captures/*.png` | Les écrans réels, pris contre la pile de démonstration |
 | `captures.py` | Prend les captures, puis construit le PDF |
@@ -16,7 +16,7 @@ et l'espace client (routes `(adherent)` de `erp-cga-console` : « Ma création �
 
 Depuis `erp-cga-plateforme`, avec la pile de démonstration lancée
 (vitrine 3012, console 3011, API 8010 par défaut ; adresses modifiables par `GUIDE_VITRINE`,
-`GUIDE_CONSOLE`, `GUIDE_API` ; la version 1.3 a été prise sur 3042, 3061 et 8040) :
+`GUIDE_CONSOLE`, `GUIDE_API` ; la version 1.3 a été prise sur 3042, 3061 et 8040, les compléments de la 1.4 sur 3112, 3121 et 8110) :
 
 ```sh
 python3 Docs/guides/vitrine/captures.py public adherent   # sans effet sur les données
@@ -48,7 +48,12 @@ Le texte du PDF ne doit contenir aucun tiret cadratin.
 - Les paiements sont validés d'office (mode démonstration ou période d'essai) : aucun argent
   ne circule.
 - `complements` rend aussi le courriel « dossier ouvert » par le gabarit du serveur
-  (`erp-cga-backend/.venv`), et l'extrait de la proforma PDF.
+  (`erp-cga-backend/.venv`), et l'extrait de la proforma PDF. Depuis la 1.4, il rend de même
+  le courriel « Reçu de votre versement » de la première tranche (`c15-courriel-recu-versement.png`,
+  gabarit `versement.recu`, lu dans `GET /transverse/courriels?code=versement.recu`).
+- Version 1.4 (17 novembre 2026) : seules `c08-regler-proposition.png` (phrase du seuil de
+  démarrage, 70 % par défaut) et `c15-courriel-recu-versement.png` ont été refaites ; les
+  autres captures sont celles du 12 novembre 2026.
 - Captures **non refaites** le 12 novembre 2026 : `p15-ma-demande-en-cours.png` et
   `p16-ma-demande-livree.png` (page « Ma demande », inchangée depuis : il faudrait mener une
   prestation juridique jusqu'à la relecture). Aucune capture ne montre le préavis ni la
