@@ -69,12 +69,12 @@ def main() -> None:
             imprimante.imprimer(brouillon, final)
         finally:
             brouillon.unlink(missing_ok=True)
-        total = finir(final, PDF, pied="CGA Broad Range Consulting Group · Guide de l'application mobile adhérent · v1.3",
+        total = finir(final, PDF, pied="CGA Broad Range Consulting Group · Guide de l'application mobile adhérent · v1.4",
                       polices=POLICES.resolve(),
                       signets=[(1, f"{n}. {CHAPITRES[n]}", pages[n]) for n in sorted(pages)],
                       metadonnees={"/Title": "Guide d'utilisation de l'application mobile adhérent",
                                    "/Author": "CGA Broad Range Consulting Group",
-                                   "/Subject": "Version 1.3, 12 novembre 2026"})
+                                   "/Subject": "Version 1.4, 4 décembre 2026"})
     print(PDF, total, "pages", pages)
 
 

@@ -103,7 +103,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
     <p class="couv-public">Pour le personnel du centre de gestion agréé : accueil et formalités, comptabilité, révision, fiscalité, paie, caisse, direction et administration.</p>
   </div>
   <div class="couv-avert">Les écrans reproduits ici ont été photographiés sur la plateforme réelle, avec des données de démonstration fictives. Les noms de personnes et d'entreprises sont inventés.</div>
-  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala</span><span class="couv-version">Version 1.4 · 17 novembre 2026</span></div>
+  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala</span><span class="couv-version">Version 1.5 · 4 décembre 2026</span></div>
 </section>
 
 <section class="sommaire">
@@ -268,7 +268,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <h3 id="s-liste">Consulter le portefeuille</h3>
 <div class="fiche"><dt>Qui</dt><dd>Tous les rôles qui lisent les dossiers. Le comptable ne voit que les dossiers qui lui sont confiés.</dd></div>
 <figure><img src="captures/06-portefeuille-comptable.png" alt="Portefeuille"><figcaption><span class="rep">1</span>Le bandeau « Règlement des honoraires » signale les dossiers hors règle avant tout le reste.</figcaption></figure>
-<p>Pour chaque dossier : dénomination, NIU, forme, régime (réel, IGS…), centre des impôts, assujettissement à la TVA, adhésion avec son numéro, et exercice. Ces statuts sont <strong>résolus à la date du jour</strong> : ils ont pu être différents l'an dernier. Cliquez sur la dénomination pour ouvrir la fiche.</p>
+<p>Pour chaque dossier : dénomination, NIU, forme, régime (réel, IGS…), centre des impôts (DGE, CIME ou CFLP, le centre de fiscalité locale et des particuliers), assujettissement à la TVA, adhésion avec son numéro, et exercice. Ces statuts sont <strong>résolus à la date du jour</strong> : ils ont pu être différents l'an dernier. Cliquez sur la dénomination pour ouvrir la fiche.</p>
 <p>Le bandeau <strong>Règlement des honoraires</strong> nomme chaque dossier en retard, avec le montant dû et la date du retard. Il précise aussi l'état de l'espace du client quand il est concerné : « espace client suspendu le … sans règlement » pendant le préavis, puis « espace client suspendu depuis le … » (chapitre 14).</p>
 
 <h3 id="s-inscrire">Inscrire une entreprise payée en ligne</h3>
@@ -277,7 +277,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <ol>
   <li>En tête du <span class="menu">Portefeuille</span>, le panneau « … entreprise payée à inscrire » liste les souscriptions réglées.</li>
   <li>Cliquez sur <span class="btn">Inscrire au portefeuille</span>. Le formulaire s'ouvre <strong>prérempli</strong> avec ce que le client a déclaré sur le site : NIU, dénomination, régime, téléphone.</li>
-  <li>Complétez la forme juridique, la date de création, le RCCM et le centre des impôts, puis rédigez la justification (les pièces vues au cabinet).</li>
+  <li>Complétez la forme juridique, la date de création, le RCCM et le centre de rattachement (CIME, CFLP ou DGE), puis rédigez la justification (les pièces vues au cabinet). Le NIU et le RCCM sont contrôlés à la saisie (chapitre 5, « Suivre une création d'entreprise »).</li>
   <li><span class="btn">Inscrire</span>. L'entreprise entre au portefeuille sous son NIU.</li>
 </ol>
 <figure><img src="captures/60b-inscription-preremplie.png" alt="Inscription préremplie"><figcaption><span class="rep">1</span>Le NIU déclaré par le client, déjà saisi.</figcaption></figure>
@@ -333,6 +333,8 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li>Cliquez sur <span class="btn">Enregistrer les réponses</span>. Le message « Qualification complète : le dossier peut être chiffré » confirme qu'il ne manque rien.</li>
   <li>Dans <strong>Chiffrage</strong>, déclarez le score de charge puis <span class="btn">Calculer l'intervalle</span> : le barème rend une fourchette de prix calculée sur les réponses enregistrées.</li>
 </ol>
+<p>En tête du panneau <strong>Chiffrage</strong>, la ligne repliée <strong>À quoi sert le chiffrage ?</strong> s'ouvre d'un clic. Elle rappelle que le chiffrage calcule, à partir des réponses de la qualification (salariés, volume de pièces, régime, services demandés), la fourchette de prix juste pour ce client : ni un prix trop bas qui fait travailler le cabinet à perte, ni un prix trop haut qui fait fuir le client. Il prépare la proforma ; le responsable arrête ensuite le prix final et doit motiver un prix hors fourchette. Quand la direction a fixé un prix unique pour le service, il n'y a rien à calculer : le prix arrêté s'applique.</p>
+<figure><img src="captures/34c-a-quoi-sert-le-chiffrage.png" alt="À quoi sert le chiffrage ?"><figcaption><span class="rep">1</span>« À quoi sert le chiffrage ? », dépliée en tête du panneau Chiffrage.</figcaption></figure>
 <figure><img src="captures/33b-qualification-preremplie.png" alt="Qualification préremplie"><figcaption><span class="rep">1</span>Une réponse reprise du site, à confirmer. Chaque question porte son explication sous le champ.</figcaption></figure>
 <div class="partiel"><p>Le score de charge n'est pas encore mesuré pour un prospect : il est <strong>déclaré</strong> par le responsable et conservé avec la proforma.</p></div>
 
@@ -388,7 +390,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <div class="fiche"><dt>À quoi ça sert</dt><dd>Enregistrer la demande d'un client venu au cabinet ou qui a appelé, à sa place, pour qu'elle suive le même parcours qu'une demande du site.</dd><dt>Qui</dt><dd>Chargé de formalités et direction.</dd></div>
 <ol>
   <li>Ouvrez <span class="menu">Demandes entrantes</span> &gt; <span class="menu">Nouvelle demande au cabinet</span>.</li>
-  <li>Choisissez le <strong>Service</strong> (création d'entreprise, adhésion au centre, prestation ponctuelle, domiciliation, formation, autre demande), puis saisissez le nom du client, son téléphone, son adresse électronique (elle reçoit le code de dossier) et, s'il en a déjà un, son <strong>code de dossier</strong>.</li>
+  <li>Choisissez le <strong>Service</strong> (création d'entreprise, adhésion au centre, prestation ponctuelle, formation, autre demande), puis saisissez le nom du client, son téléphone, son adresse électronique (elle reçoit le code de dossier) et, s'il en a déjà un, son <strong>code de dossier</strong>.</li>
   <li>Cochez l'accord du client pour l'enregistrement de ses informations (et, s'il l'accepte, pour les messages sur WhatsApp), puis <span class="btn">Enregistrer la demande</span>.</li>
   <li>Ouvrez ensuite la fiche pour remplir la qualification avec lui : les réponses du projet ne se saisissent pas sur ce premier écran.</li>
 </ol>
@@ -405,14 +407,16 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li>Dans <strong>Pièces de constitution</strong>, pour chaque pièce reçue : joignez le document (<span class="btn">Choisir un fichier</span>), indiquez comment il est arrivé (par WhatsApp, au guichet, par courriel), puis <span class="btn">Marquer reçue</span>. Une pièce réclamée par le guichet et absente de la liste s'ajoute en bas de la liste.</li>
   <li>Quand l'étape est remplie, <span class="btn">Passer à « … »</span> (un cran à la fois), avec un commentaire facultatif. L'abandon reste toujours possible, avec son motif (<span class="btn">Abandonner le dossier</span>).</li>
   <li>Dans <strong>Statuts et originaux</strong>, marquez les deux jalons qui font courir les délais du client : <span class="btn">Statuts transmis au client</span> (à l'étape Constitution), puis <span class="btn">Originaux remis au client</span> (à la livraison). Un dépassement des délais fixés remonte dans <span class="menu">Retards</span>.</li>
-  <li>À l'immatriculation, saisissez dans <strong>Identifiants délivrés</strong> le RCCM, le NIU, la patente et le numéro CNPS, <strong>chacun avec sa date d'obtention</strong>, puis <span class="btn">Enregistrer les identifiants</span>. Les formats sont contrôlés (RCCM de la forme RC/DLA/AAAA/B/NNNN ; NIU d'une lettre, douze caractères et une lettre).</li>
+  <li>À l'immatriculation, saisissez dans <strong>Identifiants délivrés</strong> le RCCM, le NIU, la patente et le numéro CNPS, <strong>chacun avec sa date d'obtention</strong>, puis <span class="btn">Enregistrer les identifiants</span>. Le format est contrôlé à la saisie, et chaque champ montre son modèle : le <strong>NIU</strong> s'écrit d'une lettre, douze chiffres et une lettre (par exemple M112600090017R), le <strong>RCCM</strong> comme RC/DLA/2026/B/9001. Recopiez-les tels qu'ils figurent sur le document délivré : un format faux est refusé avec le modèle à suivre, car le NIU devient la clé du dossier au portefeuille et ne se corrige plus ensuite.</li>
+  <li>Une fois le RCCM ou le NIU enregistré, le bloc <strong>Justificatif de la DGI</strong> apparaît sous les identifiants. Faites une capture de la page du site de la Direction générale des impôts qui affiche le NIU et le RCCM (scannée, photographiée ou enregistrée en image ou en PDF), choisissez le fichier, puis <span class="btn">Joindre et marquer reçue</span>. Une nouvelle capture remplace la précédente (<span class="btn">Remplacer le document</span>). Elle prouve ce qui a été recopié, et la cliente la télécharge dans son espace, « Ma création », rubrique <strong>Vos numéros</strong>.</li>
   <li>Colonne <strong>À livrer</strong>, la direction choisit le régime et le centre des impôts, coche l'adhésion au centre dès la création si elle est convenue, puis <span class="btn">Convertir en entreprise</span> : l'entreprise entre au portefeuille avec un numéro d'adhésion, et le dossier de création se ferme.</li>
 </ol>
 <figure><img src="captures/48-dossier-de-creation.png" alt="Dossier de création"><figcaption><span class="rep">1</span>Ce qui bloque <span class="rep">2</span>Étape suivante <span class="rep">3</span>Copier le lien de suivi de la cliente. Entre les deux, le bloc « Statuts et originaux ».</figcaption></figure>
 <div class="deux">
 <figure><img src="captures/48b-pieces-de-constitution.png" alt="Pièces de constitution"><figcaption><span class="rep">1</span>Marquer reçue, une fois le document joint et le canal d'arrivée choisi.</figcaption></figure>
-<figure><img src="captures/48c-identifiants-et-jalons.png" alt="Identifiants"><figcaption>Identifiants délivrés, avec leurs dates, et jalons du dossier.</figcaption></figure>
+<figure><img src="captures/48c-identifiants-et-jalons.png" alt="Identifiants"><figcaption>Identifiants délivrés, avec leurs dates et le modèle de chaque format.</figcaption></figure>
 </div>
+<figure><img src="captures/48e-justificatif-de-la-dgi.png" alt="Justificatif de la DGI"><figcaption>Le RCCM et le NIU enregistrés, puis le bloc « Justificatif de la DGI ». <span class="rep">1</span>Joindre la capture du site de la DGI.</figcaption></figure>
 <div class="note"><p>Le <strong>lien de suivi</strong> permet à la cliente de suivre sa création sans mot de passe jusqu'à l'immatriculation. Si elle l'a perdu, <span class="btn">Copier le lien</span> et redonnez-le-lui. Il est personnel : elle ne doit pas le transférer.</p></div>
 
 <!-- ═════════════════════════════════════════════════════════════════════ -->
@@ -481,6 +485,8 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li>Sur chaque ligne : le compte (la liste propose les comptes du plan), le libellé de ligne, le sens (débit ou crédit) et le montant. Huit lignes sont offertes.</li>
   <li>Vérifiez le compteur « Débit / Crédit / équilibrée », puis <span class="btn">Enregistrer en brouillon</span>.</li>
 </ol>
+<p>En tête du panneau <strong>Nouvelle écriture</strong>, la ligne repliée <strong>À quoi sert la saisie ?</strong> s'ouvre d'un clic. Elle rappelle que saisir, c'est traduire chaque pièce du client (facture d'achat ou de vente, relevé bancaire, bulletin de paie) en une écriture au plan SYSCOHADA : une facture d'achat de 30 000 FCFA se saisit au débit d'un compte de charge (classe 6) et de la TVA déductible, et au crédit du fournisseur (401). Ces écritures alimentent la balance, le grand livre, les déclarations de TVA, le bilan et la DSF : une pièce non saisie est une charge ou une vente qui manque à la déclaration.</p>
+<figure><img src="captures/12c-a-quoi-sert-la-saisie.png" alt="À quoi sert la saisie ?"><figcaption><span class="rep">1</span>« À quoi sert la saisie ? », dépliée en tête du panneau Nouvelle écriture.</figcaption></figure>
 <figure><img src="captures/12-saisie-d-ecriture.png" alt="Saisie d'écriture"><figcaption><span class="rep">1</span>Journal <span class="rep">2</span>Compte de la ligne <span class="rep">3</span>Contrôle d'équilibre <span class="rep">4</span>Enregistrer en brouillon</figcaption></figure>
 <div class="piege"><p>Le compteur d'équilibre est une aide : il n'empêche rien. La dernière ligne n'est jamais complétée d'office, pour que chaque montant soit relu. Une écriture déséquilibrée est refusée à l'enregistrement, avec l'écart en clair (par exemple « débit 150000, crédit 140000, écart 10000 »).</p></div>
 
@@ -825,6 +831,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <tr><td>Avis par courriel</td><td>Chaque geste du cabinet : honoraires réglés, quittance vérifiée ou refusée (avec le motif)</td><td>Courriel et notification dans l'espace.</td></tr>
   <tr><td>Lien de suivi de création</td><td>Ouverture du dossier de création</td><td>Courriel d'ouverture ; à redonner depuis le dossier (chapitre 5).</td></tr>
   <tr><td>Documents du dossier de création</td><td>Pièces versées par la juriste (statuts, attestations…)</td><td>Dans l'espace de la cliente, en aperçu ou en téléchargement, avec leur provenance.</td></tr>
+  <tr><td>Justificatif de la DGI</td><td>Capture du site de la DGI (NIU et RCCM), jointe par le chargé de formalités (chapitre 5)</td><td>Dans « Ma création », rubrique « Vos numéros », à télécharger.</td></tr>
   <tr><td>Bulletin de paie (PDF)</td><td>Social et paie, <span class="btn">Imprimer le bulletin (PDF)</span></td><td>Remis par le comptable.</td></tr>
   <tr><td>Relance de pièces</td><td>Relancer un adhérent (chapitre 6)</td><td>Notification dans l'espace et courriel.</td></tr>
   <tr><td>Copie de la DSF déposée</td><td>Consignation de l'accusé (chapitre 13)</td><td>Dans « Ma DSF » : « Déposée à la DGI », l'accusé et la copie à télécharger.</td></tr>
@@ -942,7 +949,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li>Ouvrez <span class="menu">Réglages de l'acquisition</span>, dans le groupe Administration du menu.</li>
   <li>En haut de l'écran, l'encadré « Régler les frais, le seuil de démarrage, les pénalités et les délais exige le second facteur. » : saisissez le <strong>Code à six chiffres</strong>, puis <span class="btn">Renforcer la session</span>. L'encadré disparaît tant que la session est renforcée (quinze minutes).</li>
   <li>Panneau <strong>Frais de traitement et seuil de démarrage</strong> : deux notes l'ouvrent. La première donne la règle en vigueur (« Règle en vigueur : le dossier démarre à 70 % du total versé. ») ou, si aucune règle n'est enregistrée, le seuil par défaut du cabinet (démarrage à 70 % du total versé, aucun frais de traitement demandé par le site). La seconde, « Comment cela fonctionne », résume le parcours : le client règle les frais de traitement à sa demande sur le site (ils sont ensuite déduits de la proforma) ; après l'acceptation de la proforma, il verse par tranches ; dès que le seuil est atteint, le dossier de création s'ouvre et entre au pipeline de création ; avant, il figure dans le panneau « En attente du seuil de démarrage » du pipeline ; chaque versement lui envoie un reçu par courriel.</li>
-  <li><strong>Frais de traitement · …</strong> (FCFA, vide : aucun ; demandés au client dès sa demande sur le site) : pour chaque service (création d'entreprise, adhésion au centre, prestation ponctuelle, domiciliation, formation, autre demande), le montant des frais de traitement ; laissé vide, le service n'en demande pas. Les frais versés sont déduits ensuite du total de la proforma, même s'ils ont été versés plusieurs fois.</li>
+  <li><strong>Frais de traitement · …</strong> (FCFA, vide : aucun ; demandés au client dès sa demande sur le site) : pour chaque service (création d'entreprise, adhésion au centre, prestation ponctuelle, formation, autre demande), le montant des frais de traitement ; laissé vide, le service n'en demande pas. Les frais versés sont déduits ensuite du total de la proforma, même s'ils ont été versés plusieurs fois.</li>
   <li><strong>Seuil de démarrage</strong> (% du total versé ; 70 % par défaut : le dossier entre au pipeline à ce seuil) : la part du total à partir de laquelle le dossier démarre.</li>
   <li><strong>Pénalité d'un rendez-vous manqué</strong> et <strong>pénalités par défaut</strong> pour chaque motif de retard (validation des statuts, retrait des originaux, proforma expirée à réémettre, autre retard). Vide : le montant se saisit au cas par cas.</li>
   <li>Saisissez le <strong>motif</strong>, puis <span class="btn">Enregistrer la règle</span>. La note en tête du panneau devient « Règle en vigueur : le dossier démarre à … % du total versé. »</li>
@@ -994,6 +1001,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <tr><td>Anomalie bloquante</td><td>Constat qui interdit la comptabilisation de la pièce en l'état.</td></tr>
   <tr><td>Brouillon</td><td>Écriture enregistrée mais non validée. Elle n'entre pas dans la balance.</td></tr>
   <tr><td>CGA</td><td>Centre de gestion agréé. L'adhésion ouvre droit à un abattement sur le bénéfice déclaré.</td></tr>
+  <tr><td>CFLP</td><td>Centre de fiscalité locale et des particuliers : le centre des impôts de rattachement des petites entreprises, à côté du CIME et de la DGE.</td></tr>
   <tr><td>CNPS</td><td>Caisse nationale de prévoyance sociale. Le groupe de risque (A, B, C) fixe le taux accidents du travail.</td></tr>
   <tr><td>Constat</td><td>Résultat d'une règle de conformité sur une pièce : bloquant, majeur ou avertissement.</td></tr>
   <tr><td>Contre-passation</td><td>Écriture inverse qui annule une écriture validée, avec un motif.</td></tr>
@@ -1006,7 +1014,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <tr><td>Fonds de tiers</td><td>Sommes confiées par l'adhérent pour payer l'administration (TVA, CNPS) ; jamais des honoraires.</td></tr>
   <tr><td>Grâce</td><td>Autorisation datée de traiter un dossier en retard d'honoraires.</td></tr>
   <tr><td>Guichet</td><td>Le comptoir du cabinet où les règlements en espèces ou par chèque sont constatés par la caisse.</td></tr>
-  <tr><td>IGS</td><td>Impôt général synthétique, régime des petites entreprises.</td></tr>
+  <tr><td>IGS</td><td>Impôt général synthétique, régime des petites entreprises, affiché « Impôt général synthétique (IGS) ».</td></tr>
   <tr><td>IRPP</td><td>Impôt sur le revenu des personnes physiques : retenues sur salaires et acomptes mensuels.</td></tr>
   <tr><td>Liasse</td><td>Ensemble des états (bilan, compte de résultat, notes) qui forme la DSF.</td></tr>
   <tr><td>NACAM</td><td>Nomenclature des activités du Cameroun (INS), exigée pour chaque activité dans la DSF.</td></tr>

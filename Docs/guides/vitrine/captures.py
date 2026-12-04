@@ -31,7 +31,8 @@ from pathlib import Path
 from playwright.sync_api import Page, sync_playwright
 
 ICI = Path(__file__).resolve().parent
-SORTIE = ICI / "captures"
+# 4 décembre 2026 : GUIDE_SORTIE écrit ailleurs, pour ne reprendre que les captures voulues.
+SORTIE = Path(os.environ.get("GUIDE_SORTIE", ICI / "captures"))
 ETAT_ADHERENT = ICI / ".etat-adherent.json"
 VITRINE = os.environ.get("GUIDE_VITRINE", "http://localhost:3012")
 CONSOLE = os.environ.get("GUIDE_CONSOLE", "http://localhost:3011")
@@ -635,7 +636,7 @@ def phase_souscription(nav) -> None:
     dir_ctx, d = contexte_compte(nav, DIRECTION, SECRET_DEMO, ICI / ".etat-direction.json")
     if d:
         aller(d, f"{CONSOLE}/fr/tarifs")
-        ligne = d.locator('[role="row"]', has_text="Impôt libératoire").first
+        ligne = d.locator('[role="row"]', has_text="Impôt général synthétique").first
         if ligne.get_by_role("button", name="Fixer ce prix").count():
             ligne.get_by_role("button", name="Fixer ce prix").click()
             d.wait_for_timeout(500)
@@ -644,7 +645,7 @@ def phase_souscription(nav) -> None:
             ff.locator('[name="confirmation"]').check()
             ff.get_by_role("button", name="Fixer le prix").click()
             calme(d, 2500)
-            note("  prix « Impôt libératoire » fixé")
+            note("  prix « Impôt général synthétique (IGS) » fixé")
         dir_ctx.storage_state(path=str(ICI / ".etat-direction.json"))
         dir_ctx.close()
 
@@ -696,7 +697,8 @@ def phase_complements(nav) -> None:
     p = ctx.new_page()
     aller(p, f"{VITRINE}/fr/application")
     photo(p, "p30-application")
-    aller(p, f"{VITRINE}/fr/services/domiciliation#demande")
+    # 4 décembre 2026 : la domiciliation n'est plus proposée ; la fiche de la paie déléguée la remplace.
+    aller(p, f"{VITRINE}/fr/services/paie#demande")
     photo(p, "p15-fiche-service")
     p.fill("#demande-nom", "EXEMPLE Paul")
     p.fill("#demande-tel", "677000003")
@@ -821,17 +823,75 @@ def phase_pdf(_nav=None) -> None:
         if s[2] is None:
             suivant = next((t[2] for t in signets[k + 1:] if t[2]), pages)
             s[2] = max(suivant - 1, 1) if s[1].startswith("Partie") else suivant
-    pages = finir(final, PDF, pied="CGA Broad Range Consulting Group · Guide du site et de l'espace adhérent · v1.4",
+    pages = finir(final, PDF, pied="CGA Broad Range Consulting Group · Guide du site et de l'espace adhérent · v1.5",
                   polices=ICI / "polices", signets=[tuple(s) for s in signets],
                   metadonnees={"/Title": "Guide du site et de l'espace adhérent",
                                "/Author": "CGA Broad Range Consulting Group",
-                               "/Subject": "Version 1.4, 17 novembre 2026"})
+                               "/Subject": "Version 1.5, 4 décembre 2026"})
     for f in (temporaire, brouillon, final):
         f.unlink(missing_ok=True)
     note(f"  ✓ {PDF.name} : {pages} pages")
 
 
-PHASES = {"public": phase_public, "adherent": phase_adherent, "creation": phase_creation, "creation-suite": phase_creation_suite,
+def phase_numeros(nav) -> None:
+    """4 décembre 2026 : le RCCM, le NIU et le justificatif de la DGI, vus par la cliente.
+
+    Côté cabinet (hors champ), la chargée de formalités saisit les identifiants du dossier de
+    EXEMPLE Awa et joint une capture FICTIVE du site de la DGI ; puis la cliente ouvre
+    « Ma création », rubrique « Vos numéros ». Écrit dans la base : une fois par pile neuve.
+    """
+    from PIL import Image, ImageDraw
+
+    cab, q = contexte_compte(nav, CLIENTELE, SECRET_DEMO, ICI / ".etat-clientele.json")
+    if not q:
+        return
+    aller(q, f"{CONSOLE}/fr/creation-entreprise")
+    lien = q.locator("a[href*='/creation-entreprise/']", has_text="EXEMPLE BOUTIQUE").first
+    if not lien.count():
+        note("  ✗ dossier de création de la cliente introuvable")
+        cab.close()
+        return
+    lien.click()
+    calme(q, 1200)
+    forme = q.locator("form", has=q.get_by_role("button", name="Enregistrer les identifiants")).first
+    if not q.get_by_text("Justificatif de la DGI", exact=True).count():
+        forme.locator('[name="rccm"]').fill("RC/DLA/2026/B/9002")
+        forme.locator('[name="rccm_obtenu_le"]').fill("2026-11-30")
+        forme.locator('[name="niu"]').fill("M112600090018S")
+        forme.locator('[name="niu_obtenu_le"]').fill("2026-12-02")
+        forme.get_by_role("button", name="Enregistrer les identifiants").click()
+        calme(q, 2500)
+        q.reload()
+        calme(q, 1200)
+    piece = ICI / ".specimen-dgi.png"
+    image = Image.new("RGB", (1200, 700), "#F7F7F9")
+    dessin = ImageDraw.Draw(image)
+    dessin.rectangle((30, 30, 1170, 670), outline="#2E1B4D", width=6)
+    dessin.text((80, 120), "SPECIMEN : capture fictive du guide d'utilisation (EXEMPLE BOUTIQUE SARL)", fill="#8C2D86")
+    image.save(piece)
+    depot = q.locator("form", has=q.locator('input[name="code"][value="CAPTURE_DGI"]')).first
+    if depot.count():
+        depot.locator('input[type="file"]').set_input_files(str(piece))
+        q.wait_for_timeout(800)
+        depot.get_by_role("button", name=re.compile("Joindre|Remplacer")).click()
+        calme(q, 2500)
+        note("  justificatif de la DGI joint")
+    else:
+        note("  ✗ bloc « Justificatif de la DGI » absent")
+    piece.unlink(missing_ok=True)
+    cab.storage_state(path=str(ICI / ".etat-clientele.json"))
+    cab.close()
+    ctx, p = contexte_compte(nav, CLIENTE["courriel"], CLIENTE["mot_de_passe"], ICI / ".etat-cliente.json",
+                             essai="/fr/ma-creation")
+    if not p:
+        return
+    aller(p, f"{CONSOLE}/fr/ma-creation")
+    photo_de(p, "h2:has-text('Vos numéros')", "c16-vos-numeros", marge_haut=24, hauteur=260, marge_cote=40)
+    ctx.storage_state(path=str(ICI / ".etat-cliente.json"))
+    ctx.close()
+
+
+PHASES = {"numeros": phase_numeros, "public": phase_public, "adherent": phase_adherent, "creation": phase_creation, "creation-suite": phase_creation_suite,
           "confirmation": phase_confirmation, "pdf": phase_pdf,
           "souscription": phase_souscription, "complements": phase_complements}
 
@@ -839,7 +899,8 @@ if __name__ == "__main__":
     demandees = sys.argv[1:] or ["public", "adherent"]
     SORTIE.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pilote:
-        nav = pilote.chromium.launch()
+        # 4 décembre 2026 : le Chromium de Playwright n'est plus en cache ; Google Chrome le remplace.
+        nav = pilote.chromium.launch(executable_path=os.environ.get("GUIDE_CHROME", "/usr/bin/google-chrome"))
         for nom in demandees:
             note(f"── {nom}")
             PHASES[nom](nav)

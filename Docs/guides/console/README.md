@@ -1,6 +1,6 @@
 # Guide d'utilisation de la console du cabinet
 
-**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 98 pages, version 1.4 du 17 novembre 2026).
+**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 99 pages, version 1.5 du 4 décembre 2026).
 
 | Fichier | Rôle |
 |---|---|
@@ -20,6 +20,14 @@
    captures 26 (association par code QR), 47 (pipeline et panneau « En attente du seuil de
    démarrage ») et 57 (réglages de l'acquisition, dont la nouvelle 57a) ont été refaites, sur la
    pile console 3121, vitrine 3112, API 8110, avec une création acceptée réglée à 40 %.
+   En version 1.5 (4 décembre 2026, retours de la cliente : IGS au lieu de l'impôt libératoire,
+   CFLP au lieu de CDI, domiciliation retirée, justificatif de la DGI, formats NIU et RCCM,
+   explications repliables), seules ces captures ont été refaites, sur une pile neuve
+   (console 3061, vitrine 3062, API 8060, base `cga_guide`) : 01, 06, 27, 40, 40b, 46, 48c, 50,
+   55, 57a, 60, 60b, et les nouvelles 12c (« À quoi sert la saisie ? »), 34c (« À quoi sert le
+   chiffrage ? ») et 48e (bloc « Justificatif de la DGI », avec une capture fictive passée par
+   `CGA_GUIDE_SPECIMEN_DGI`). `CGA_GUIDE_SORTIE` écrit les captures dans un autre dossier, pour
+   n'en reprendre que certaines.
    La clé et le code QR du second facteur sont floutés sur les captures (`masquer_cle`).
 2. Refaire les captures :
 

@@ -15,7 +15,7 @@ Préparation idempotente, faite au premier passage seulement (pile réservée au
     d'essai, qualifiée et chiffrée par la direction ; la proforma est émise, acceptée et
     réglée à 70 % par le chemin de la cliente, ce qui ouvre le dossier de création ;
   - un rendez-vous en ligne pris sur le site (EKANI Joseph) ;
-  - un prix fixé (formule libératoire), une souscription en ligne payée, l'accès ouvert par
+  - un prix fixé (formule IGS), une souscription en ligne payée, l'accès ouvert par
     l'administrateur : l'entreprise attend son inscription au portefeuille ;
   - le second facteur de la réviseure, de l'administrateur et du super administrateur,
     enrôlé par le lien que la pile de démonstration retient (/transverse/courriels) ; le
@@ -48,12 +48,15 @@ from sessions import CONSOLE, DOSSIER, PROFILS, code_totp, contexte, garder_secr
 
 API = os.environ.get("CGA_API", "http://127.0.0.1:8010")
 VITRINE = os.environ.get("CGA_VITRINE", "http://localhost:3012")
-SORTIE = ICI / "captures"
+# 4 décembre 2026 : CGA_GUIDE_SORTIE écrit ailleurs, pour ne reprendre que les captures voulues.
+SORTIE = Path(os.environ.get("CGA_GUIDE_SORTIE", ICI / "captures"))
 PIECES = ICI.parents[2] / "outils" / "tournage" / "pieces"
 FILTRE = sys.argv[1:]
 JOURNAL: list[str] = []
 
 BATIMENT, AGRO, NGUEMA = "M081234567890P", "M065544332211L", "P027788990011M"
+#: 4 décembre 2026 : une capture FICTIVE du site de la DGI, pour le bloc « Justificatif de la DGI ».
+SPECIMEN_DGI = Path(os.environ.get("CGA_GUIDE_SPECIMEN_DGI", ICI / ".specimen-capture-dgi.png"))
 
 
 # ── outils de prise ───────────────────────────────────────────────────────────
@@ -418,7 +421,8 @@ def superadmin_reglages(nav) -> None:
     aller(page, "/acquisition")
     with Bloc("57 réglages"):
         frais = panneau(page, "Frais de traitement et seuil")
-        if frais.get_by_text("Aucune règle fixée").count():
+        # 4 décembre 2026 : l'écran dit « Aucune règle enregistrée » (« fixée » auparavant).
+        if frais.get_by_text(re.compile("Aucune règle (fixée|enregistrée)")).count():
             frais.locator('[name="frais_CREATION"]').fill("25000")
             frais.locator('[name="seuil_demarrage_pourcent"]').fill("70")
             frais.locator('[name="penalite_rendez_vous"]').fill("5000")
@@ -506,6 +510,15 @@ def comptable(nav) -> None:
     with Bloc("12"):
         if voulu("12"):
             aller(page, "/comptabilite/saisie", AGRO)
+            # 4 décembre 2026 : l'explication repliée « À quoi sert la saisie ? », dépliée.
+            apropos = page.locator("details", has=page.locator("summary", has_text="À quoi sert la saisie")).first
+            if apropos.count():
+                apropos.locator("summary").click()
+                page.wait_for_timeout(400)
+                voir(page, page.get_by_text("Nouvelle écriture").first)
+                prendre(page, "12c-a-quoi-sert-la-saisie", [(apropos.locator("summary"), 1)])
+                apropos.locator("summary").click()
+                page.wait_for_timeout(300)
             page.select_option('select[name="journal"]', "AC")
             page.fill('input[name="date_operation"]', "2026-09-12")
             page.fill('input[name="libelle"]', "IMPRIMERIE DU LITTORAL, facture du 12/09/2026")
@@ -726,6 +739,15 @@ def direction(nav) -> None:
             calculer.click()
             page.wait_for_timeout(2500)
             page.goto(adresse, wait_until="networkidle")
+        apropos = page.locator("details", has=page.locator("summary", has_text="À quoi sert le chiffrage")).first
+        if voulu("34") and apropos.count():
+            # 4 décembre 2026 : l'explication repliée du panneau Chiffrage, dépliée.
+            apropos.locator("summary").click()
+            page.wait_for_timeout(400)
+            voir(page, panneau(page, "Chiffrage"))
+            prendre(page, "34c-a-quoi-sert-le-chiffrage", [(apropos.locator("summary"), 1)])
+            apropos.locator("summary").click()
+            page.wait_for_timeout(300)
         emettre = page.get_by_role("button", name="Émettre la proforma")
         if emettre.count():
             fp = page.locator("form", has=emettre)
@@ -844,12 +866,12 @@ def souscription(nav) -> None:
         pass
     else:
         aller(d, "/tarifs")
-        ligne = d.locator('[role="row"]', has_text="Impôt libératoire").first
+        ligne = d.locator('[role="row"]', has_text="Impôt général synthétique").first
         if ligne.get_by_role("button", name="Fixer ce prix").count():
             ligne.get_by_role("button", name="Fixer ce prix").click()
             d.wait_for_timeout(500)
             ff = d.locator("form", has=d.get_by_role("button", name="Fixer le prix")).first
-            ff.locator('[name="motif"]').fill("Prix de la formule libératoire arrêté par la direction le 12/11/2026.")
+            ff.locator('[name="motif"]').fill("Prix de la formule IGS arrêté par la direction le 04/12/2026.")
             ff.locator('[name="confirmation"]').check()
             if voulu("40"):
                 voir(d, ff)
@@ -920,6 +942,29 @@ def clientele(nav) -> None:
                 prendre(page, "48d-delais-et-jalons", [(delais, 1)])
             voir(page, titre(page, "Identifiants délivrés"))
             prendre(page, "48c-identifiants-et-jalons")
+            # 4 décembre 2026 : le RCCM et le NIU saisis au format, puis le justificatif de la DGI.
+            ident = page.locator("form", has=page.get_by_role("button", name="Enregistrer les identifiants")).first
+            if ident.count() and not page.get_by_text("Justificatif de la DGI", exact=True).count():
+                ident.locator('[name="rccm"]').fill("RC/DLA/2026/B/9001")
+                ident.locator('[name="rccm_obtenu_le"]').fill("2026-11-30")
+                ident.locator('[name="niu"]').fill("M112600090017R")
+                ident.locator('[name="niu_obtenu_le"]').fill("2026-12-02")
+                ident.get_by_role("button", name="Enregistrer les identifiants").click()
+                page.wait_for_timeout(2500)
+                page.reload(wait_until="networkidle")
+                page.wait_for_timeout(800)
+            bloc = page.get_by_text("Justificatif de la DGI", exact=True).first
+            if bloc.count():
+                forme = page.locator("form", has=page.locator('input[name="code"][value="CAPTURE_DGI"]')).first
+                fichier = forme.locator('input[type="file"]')
+                if fichier.count() and SPECIMEN_DGI.exists():
+                    fichier.set_input_files(str(SPECIMEN_DGI))
+                    page.wait_for_timeout(800)
+                voir(page, titre(page, "Identifiants délivrés"))
+                prendre(page, "48e-justificatif-de-la-dgi", [
+                    (forme.get_by_role("button", name=re.compile("Joindre|Marquer|Remplacer")), 1)])
+            else:
+                JOURNAL.append("48e : bloc « Justificatif de la DGI » absent")
     with Bloc("49 missions"):
         if voulu("49"):
             aller(page, "/missions")
