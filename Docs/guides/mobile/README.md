@@ -51,7 +51,7 @@ APERCUS=/tmp/sombre SOMBRE=1 FACTURE=$FACTURE RECU=/tmp/recu.png flutter test te
 
 ## Version 1.4 (4 décembre 2026)
 
-Seules trois captures ont été refaites : `mon-compte` (version « 1.0.2 (3) »),
+Seules trois captures ont été refaites : `mon-compte` (version « 1.0.2 (3) », le texte annonce la 1.0.2 (4)),
 `entreprise-interlocuteur` (« Centre de fiscalité locale et des particuliers ») et la nouvelle
 `espace-suspendu` (un écran de l'espace quand le serveur répond 423 : « Votre espace est
 suspendu », renvoi vers Honoraires). Elles viennent d'une copie temporaire de
