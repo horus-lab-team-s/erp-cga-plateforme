@@ -170,7 +170,11 @@ services:
       - "traefik.http.routers.cga-console.rule=Host(`console.${DOMAINE}`)"
       - "traefik.http.routers.cga-console.entrypoints=websecure"
       - "traefik.http.routers.cga-console.tls.certresolver=le-http"
-      - "traefik.http.routers.cga-console.middlewares=cga-corps-25m,chaine-web@file"
+      # 5 décembre 2026 : plus de mise en tampon (buffering) devant la console. Traefik 3.3
+      # n'arrivait pas à lire la réponse de l'action de connexion : « failed to read response,
+      # err: no data ready », donc une erreur 500 pour tout le monde. La taille des envois reste
+      # bornée par la console elle-même (serverActions.bodySizeLimit, 21 Mo).
+      - "traefik.http.routers.cga-console.middlewares=chaine-web@file"
 
   vitrine:
     image: cga-vitrine:${ETIQUETTE}
