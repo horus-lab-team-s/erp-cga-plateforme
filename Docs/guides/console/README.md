@@ -1,6 +1,6 @@
 # Guide d'utilisation de la console du cabinet
 
-**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 99 pages, version 1.5 du 4 décembre 2026).
+**Livrable : `Guide-utilisation-console-CGA.pdf`** (A4, 100 pages, version 1.6 du 6 décembre 2026).
 
 | Fichier | Rôle |
 |---|---|

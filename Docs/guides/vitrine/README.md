@@ -5,7 +5,7 @@ et l'espace client (routes `(adherent)` de `erp-cga-console` : « Ma création �
 
 | Fichier | Rôle |
 |---|---|
-| `Guide-utilisation-site-et-espace-adherent-CGA.pdf` | Le livrable (A4, 66 pages, version 1.5 du 4 décembre 2026) |
+| `Guide-utilisation-site-et-espace-adherent-CGA.pdf` | Le livrable (A4, 66 pages, version 1.6 du 6 décembre 2026) |
 | `guide-vitrine.html` | La source du guide (texte, mise en page, charte) |
 | `captures/*.png` | Les écrans réels, pris contre la pile de démonstration |
 | `captures.py` | Prend les captures, puis construit le PDF |

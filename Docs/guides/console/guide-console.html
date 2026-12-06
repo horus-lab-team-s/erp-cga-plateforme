@@ -103,7 +103,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
     <p class="couv-public">Pour le personnel du centre de gestion agréé : accueil et formalités, comptabilité, révision, fiscalité, paie, caisse, direction et administration.</p>
   </div>
   <div class="couv-avert">Les écrans reproduits ici ont été photographiés sur la plateforme réelle, avec des données de démonstration fictives. Les noms de personnes et d'entreprises sont inventés.</div>
-  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala</span><span class="couv-version">Version 1.5 · 4 décembre 2026</span></div>
+  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala</span><span class="couv-version">Version 1.6 · 6 décembre 2026</span></div>
 </section>
 
 <section class="sommaire">
@@ -512,6 +512,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
   <li><span class="btn">Importer et rapprocher</span> : ce qui correspond sans doute possible se rapproche seul ; le reste apparaît à traiter, avec l'écart.</li>
 </ol>
 <figure><img src="captures/15-rapprochement-bancaire.png" alt="Rapprochement bancaire"><figcaption>L'import d'un relevé. Les soldes recopiés contrôlent que le fichier est complet.</figcaption></figure>
+<div class="note"><p>Une entreprise <strong>sans compte bancaire</strong> le déclare dans sa fiche signalétique (case « L'entreprise n'a pas de compte bancaire »). L'écran de rapprochement l'indique alors, ne propose plus d'importer de relevé, et la clôture du mois marque le rapprochement « sans objet ».</p></div>
 <div class="piege"><p>Les soldes se saisissent du point de vue de l'entreprise (négatifs si le compte est à découvert). Un relevé dont les mouvements ne retombent pas sur les soldes recopiés est refusé : l'erreur est alors dans le fichier, pas dans la comptabilité.</p></div>
 
 <!-- ═════════════════════════════════════════════════════════════════════ -->
@@ -762,13 +763,14 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <div class="piege"><p>Tant qu'un prix n'est pas fixé, il s'affiche comme <strong>indicatif</strong> sur le site et l'application, et <strong>aucun client ne peut le payer en ligne</strong>.</p></div>
 
 <h3 id="s-souscriptions">Souscriptions en ligne</h3>
-<div class="fiche"><dt>À quoi ça sert</dt><dd>Une entreprise existante souscrit son adhésion sur le site et la paie. Son accès ne s'ouvre qu'après vérification de son identité : un NIU se lit sur chaque facture, il ne prouve pas qu'on représente l'entreprise.</dd><dt>Qui</dt><dd>L'administrateur vérifie et ouvre l'accès ; la direction surveille ; le chargé de clientèle relance.</dd></div>
+<div class="fiche"><dt>À quoi ça sert</dt><dd>Une entreprise existante souscrit son adhésion sur le site et la paie. Son accès ne s'ouvre qu'après vérification de son identité : un NIU se lit sur chaque facture, il ne prouve pas qu'on représente l'entreprise.</dd><dt>Qui</dt><dd>L'administrateur ou la direction vérifie et ouvre l'accès ; la direction suit l'ensemble ; le chargé de clientèle relance.</dd></div>
 <figure><img src="captures/43-souscriptions.png" alt="Souscriptions en ligne"><figcaption>Une souscription payée qui attend l'ouverture de son accès : payeur, entreprise déclarée, service, date et montant.</figcaption></figure>
 <ol>
   <li>Ouvrez <span class="menu">Souscriptions en ligne</span>. <strong>Payées, accès à ouvrir</strong> liste les souscriptions réglées.</li>
-  <li>L'administrateur, session renforcée, clique sur <span class="btn">Vérifier et ouvrir l'accès</span>, décrit la vérification faite (RCCM, pièce d'identité du représentant, contact connu du cabinet), coche la confirmation, puis <span class="btn">Ouvrir l'accès</span>. Le dirigeant reçoit l'invitation à activer son espace.</li>
+  <li>L'administrateur (session renforcée) ou la direction clique sur <span class="btn">Vérifier et ouvrir l'accès</span>, décrit la vérification faite (RCCM, pièce d'identité du représentant, contact connu du cabinet), coche la confirmation, puis <span class="btn">Ouvrir l'accès</span>. Le dirigeant reçoit l'invitation à activer son espace.</li>
   <li>L'entreprise rejoint alors la file des <strong>entreprises payées à inscrire</strong>, en tête du portefeuille (chapitre 4).</li>
 </ol>
+<p><strong>Toutes les souscriptions reçues en ligne</strong> liste chaque souscription dès son envoi, la plus récente d'abord, avec son état : <em>En attente de paiement</em>, <em>Payée · à valider</em> (ligne mise en évidence), <em>Validée · accès ouvert</em>, <em>Abandonnée</em> ou <em>Résiliée</em>. Une souscription validée y reste : rien ne disparaît de la vue de la direction. Les demandes de <strong>création d'entreprise</strong> se suivent, elles, dans <span class="menu">Acquisition</span>.</p>
 <figure><img src="captures/43b-verifier-et-ouvrir.png" alt="Vérifier et ouvrir l'accès"><figcaption><span class="rep">1</span>Ouvrir l'accès, une fois la vérification décrite et confirmée.</figcaption></figure>
 <p>Le bloc <strong>Exploitation</strong> relance à la main deux travaux normalement planifiés : <span class="btn">Rapprocher les paiements</span> (interroge l'opérateur sur les paiements restés en attente) et <span class="btn">Appeler les mensualités</span>. <strong>Services à suspendre</strong> est une décision, pas une exécution : l'adhérent garde la lecture de ses documents.</p>
 
@@ -961,7 +963,7 @@ kbd { font: 600 8.5pt "Inter"; border: 1px solid var(--ligne); border-bottom-wid
 <div class="note"><p>Le site public annonce aussitôt les frais de traitement fixés : le visiteur les règle à l'envoi de sa demande (par mobile money, ou au cabinet).</p></div>
 
 <h3 id="s-referentiel">Le référentiel et les règles</h3>
-<div class="fiche"><dt>À quoi ça sert</dt><dd>Toutes les valeurs légales (taux, seuils, délais) et les règles de contrôle, chacune datée, sourcée et signée. Aucune n'est écrite dans le logiciel : une loi de finances se répercute ici.</dd><dt>Qui</dt><dd>Lecture : tous. Proposer et valider : fiscaliste.</dd></div>
+<div class="fiche"><dt>À quoi ça sert</dt><dd>Toutes les valeurs légales (taux, seuils, délais) et les règles de contrôle, chacune datée, sourcée et signée. Aucune n'est écrite dans le logiciel : une loi de finances se répercute ici.</dd><dt>Qui</dt><dd>Le fiscaliste en est responsable : il valide ou corrige chaque valeur. Comptables et direction le consultent en lecture, pour répondre à « sur quoi repose ce chiffre ? ». Les clients ne le voient pas. L'écran le rappelle dans son encadré « À quoi sert cet écran, et pour qui ? ».</dd></div>
 <figure><img src="captures/23-referentiel.png" alt="Référentiel"><figcaption>Le référentiel : chaque paramètre avec sa valeur, sa date d'application et son statut (validé ou à valider).</figcaption></figure>
 <ol>
   <li><span class="btn">Valider cette version</span> : le fiscaliste confirme une valeur sur le Code général des impôts en vigueur, la loi de finances et la circulaire d'application.</li>
