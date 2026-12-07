@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide du site et de l'espace adhérent</title>
+<style>
+  @font-face { font-family: "Poppins"; font-weight: 500; src: url("polices/Poppins-Medium.ttf"); }
+  @font-face { font-family: "Poppins"; font-weight: 600; src: url("polices/Poppins-SemiBold.ttf"); }
+  @font-face { font-family: "Poppins"; font-weight: 700; src: url("polices/Poppins-Bold.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url("polices/Inter-Regular.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url("polices/Inter-Medium.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("polices/Inter-SemiBold.ttf"); }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url("polices/Inter-Bold.ttf"); }
+
+  :root {
+    --indigo: #2E1B4D;
+    --magenta: #8C2D86;
+    --fond: #F4F2F9;
+    --texte: #24202e;
+    --doux: #5d5770;
+    --trait: #ddd8ea;
+    --vert: #1f7a4d;
+    --ambre: #9a5b00;
+  }
+  @page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+  @page couverture { margin: 0; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #fff; color: var(--texte); font: 400 10pt/1.5 "Inter", sans-serif; }
+  h1, h2, h3, h4 { font-family: "Poppins", sans-serif; color: var(--indigo); line-height: 1.25; }
+  h1 { font-size: 21pt; font-weight: 700; margin: 0 0 4mm; }
+  h2 { font-size: 15pt; font-weight: 600; margin: 8mm 0 3mm; break-after: avoid; }
+  h3 { font-size: 11pt; font-weight: 600; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.4mm; }
+  a { color: var(--magenta); text-decoration: none; }
+  strong { font-weight: 600; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+
+  /* Couverture */
+  .couverture { page: couverture; height: 297mm; position: relative; background: var(--indigo); color: #fff; overflow: hidden; }
+  .couverture__bande { position: absolute; left: 0; right: 0; top: 0; height: 120mm; background: var(--fond); }
+  .couverture__logo { position: absolute; top: 30mm; left: 22mm; width: 64mm; background: #fff; padding: 4mm 6mm; border-radius: 4mm; box-shadow: 0 2mm 6mm rgba(46,27,77,.12); }
+  .couverture__arc { position: absolute; right: -75mm; top: 55mm; width: 150mm; height: 150mm; border-radius: 50%; background: var(--magenta); opacity: .9; }
+  .couverture__arc2 { position: absolute; right: 12mm; top: 205mm; width: 70mm; height: 70mm; border-radius: 50%; border: 3mm solid rgba(255,255,255,.18); }
+  .couverture__texte { position: absolute; left: 22mm; right: 22mm; top: 140mm; }
+  .couverture__sur { font: 600 10pt "Inter"; letter-spacing: .14em; text-transform: uppercase; color: #e7c6e4; margin-bottom: 5mm; }
+  .couverture h1 { color: #fff; font-size: 34pt; margin: 0 0 3mm; }
+  .couverture__titre2 { font: 600 20pt "Poppins"; color: #fff; margin-bottom: 10mm; }
+  .couverture__sous { font: 400 11pt/1.55 "Inter"; color: #e9e4f4; max-width: 120mm; }
+  .couverture__pied { position: absolute; left: 22mm; right: 22mm; bottom: 20mm; display: flex; justify-content: space-between; font: 500 9.5pt "Inter"; color: #d9d2ea; border-top: 1px solid rgba(255,255,255,.25); padding-top: 5mm; }
+  .couverture__pied b { color: #fff; font-weight: 600; }
+
+  .saut { break-before: page; }
+
+  /* Sommaire */
+  .sommaire h1 { margin-bottom: 6mm; }
+  .sommaire ol { list-style: none; padding: 0; margin: 0; }
+  .sommaire li { display: flex; align-items: baseline; gap: 2mm; margin: 0; padding: 1.3mm 0; border-bottom: 1px dotted var(--trait); font-size: 10pt; }
+  .sommaire li.partie { border-bottom: none; padding-top: 4mm; font: 600 11pt "Poppins"; color: var(--magenta); }
+  .sommaire li .num { width: 9mm; color: var(--magenta); font-weight: 600; }
+  .sommaire li .lib { flex: 1; }
+  .sommaire li .page { font-weight: 600; color: var(--indigo); min-width: 8mm; text-align: right; }
+
+  /* Ouvertures de partie */
+  .partie-ouverture { break-before: page; background: var(--fond); border-left: 3mm solid var(--magenta); padding: 14mm 12mm; margin-top: 30mm; border-radius: 0 4mm 4mm 0; }
+  .partie-ouverture .sur { font: 600 9pt "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--magenta); }
+  .partie-ouverture h1 { font-size: 26pt; margin: 2mm 0 5mm; }
+  .partie-ouverture p { font-size: 11pt; color: var(--doux); }
+
+  /* Chapitres */
+  .chapitre { break-before: page; }
+  .chapitre__tete { display: flex; align-items: center; gap: 4mm; margin-bottom: 4mm; padding-bottom: 3mm; border-bottom: 2px solid var(--fond); }
+  .chapitre__num { flex: 0 0 auto; width: 11mm; height: 11mm; border-radius: 3mm; background: var(--indigo); color: #fff; font: 700 13pt "Poppins"; display: flex; align-items: center; justify-content: center; }
+  .chapitre__tete h1 { font-size: 17pt; margin: 0; }
+  .suite { break-before: auto; }
+
+  .sert { background: var(--fond); border-radius: 3mm; padding: 3.2mm 4.5mm; margin: 0 0 4mm; }
+  .sert b { display: block; font: 600 8.5pt "Inter"; letter-spacing: .1em; text-transform: uppercase; color: var(--magenta); margin-bottom: 1mm; }
+  .sert p:last-child { margin-bottom: 0; }
+
+  ol.etapes { counter-reset: e; list-style: none; padding-left: 0; }
+  ol.etapes > li { counter-increment: e; position: relative; padding-left: 9mm; margin-bottom: 2mm; }
+  ol.etapes > li::before { content: counter(e); position: absolute; left: 0; top: .2mm; width: 6mm; height: 6mm; border-radius: 50%; background: var(--magenta); color: #fff; font: 700 8.5pt/6mm "Inter"; text-align: center; }
+
+  .ensuite { border: 1px solid var(--trait); border-left: 1.5mm solid var(--indigo); border-radius: 2mm; padding: 3mm 4.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .ensuite b { color: var(--indigo); }
+  .note { border-left: 1.5mm solid var(--ambre); background: #fff7e8; border-radius: 2mm; padding: 3mm 4.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .note b { color: var(--ambre); }
+
+  figure { margin: 3mm 0 5mm; break-inside: avoid; text-align: center; }
+  figure img { display: block; margin: 0 auto; border: 1px solid var(--trait); border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(46,27,77,.10); max-width: 100%; }
+  figure.ecran img { width: auto; max-width: 100%; max-height: 128mm; }
+  figure.moyen img { width: auto; max-width: 82%; max-height: 120mm; }
+  figure.colonne img { width: auto; max-width: 105mm; max-height: 135mm; }
+  figure.etroit img { width: 120mm; }
+  figure.tel img { width: auto; max-width: 58mm; max-height: 125mm; }
+  figcaption { font: 400 8.5pt/1.4 "Inter"; color: var(--doux); margin-top: 2mm; }
+  figcaption b { color: var(--indigo); font-weight: 600; }
+  .duo { display: flex; justify-content: center; gap: 8mm; align-items: flex-start; }
+  .duo figure { margin: 3mm 0 5mm; }
+  .duo figure img { width: auto; max-width: 58mm; max-height: 125mm; }
+  .duo.colonnes figure img { width: auto; max-width: 78mm; max-height: 120mm; }
+  .duo.colonnes figure { flex: 0 0 80mm; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 5mm; font-size: 9.3pt; }
+  th { text-align: left; font: 600 8.5pt "Inter"; text-transform: uppercase; letter-spacing: .06em; color: var(--magenta); border-bottom: 2px solid var(--fond); padding: 2mm 2.5mm; }
+  td { border-bottom: 1px solid var(--trait); padding: 2.2mm 2.5mm; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td:first-child { font-weight: 600; color: var(--indigo); width: 36%; }
+
+  .faq h3 { margin-top: 4mm; }
+  .faq p { color: var(--texte); }
+  .contacts { display: flex; gap: 5mm; flex-wrap: wrap; margin: 3mm 0 5mm; }
+  .contact { flex: 1 1 45%; border: 1px solid var(--trait); border-radius: 3mm; padding: 4mm 5mm; break-inside: avoid; }
+  .contact b { display: block; font: 600 8.5pt "Inter"; text-transform: uppercase; letter-spacing: .1em; color: var(--magenta); margin-bottom: 1mm; }
+  .contact span { font: 600 12pt "Poppins"; color: var(--indigo); }
+  .contact p { font-size: 9pt; color: var(--doux); margin: 1mm 0 0; }
+  dl.glossaire { margin: 0; }
+  dl.glossaire div { display: flex; gap: 4mm; padding: 2mm 0; border-bottom: 1px solid var(--trait); break-inside: avoid; }
+  dl.glossaire dt { flex: 0 0 40mm; font-weight: 600; color: var(--indigo); }
+  dl.glossaire dd { margin: 0; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; margin: 2mm 0 4mm; }
+  .chip { background: var(--fond); color: var(--indigo); border-radius: 10mm; padding: 1mm 3.5mm; font: 600 8.5pt "Inter"; }
+</style>
+<link rel="stylesheet" href="../collection.css">
+</head>
+<body class="guide guide-vitrine">
+
+<!-- ═════════════════════════ COUVERTURE ═════════════════════════ -->
+<section class="couverture">
+  <div class="couv-trame"></div><div class="couv-anneau a1"></div><div class="couv-anneau a2"></div><div class="couv-disque"></div>
+  <img class="couv-logo" src="cga-logo-blanc.png" alt="CGA Broad Range Consulting Group">
+  <div class="couv-bloc">
+    <div class="couv-sur">Guide d'utilisation</div>
+    <h1>Site et espace adhérent</h1>
+    <p class="couv-sous">Créer, adhérer, suivre son dossier en ligne</p>
+    <div class="couv-filet"></div>
+    <p class="couv-public">Pour les porteurs de projet, les commerçants et les PME accompagnés par le centre de gestion agréé : découvrir les offres, demander une création d'entreprise, régler en une ou plusieurs fois, puis suivre ses pièces, ses échéances, ses honoraires et son attestation d'adhésion depuis son espace.</p>
+  </div>
+  <div class="couv-pied"><span><b>CGA Broad Range Consulting Group</b> · Douala, Cameroun</span><span class="couv-version">Version 1.6 · 6 décembre 2026</span></div>
+</section>
+
+<!-- ═════════════════════════ SOMMAIRE ═════════════════════════ -->
+<section class="sommaire saut">
+  <h1>Sommaire</h1>
+  <ol>
+    <li><span class="num"></span><span class="lib"><a href="#avant">Avant de commencer</a></span><span class="page" data-cible="avant"></span></li>
+    <li class="partie">Partie 1 · Le site public</li>
+    <li><span class="num">1</span><span class="lib"><a href="#c1">Découvrir le site</a></span><span class="page" data-cible="c1"></span></li>
+    <li><span class="num">2</span><span class="lib"><a href="#c2">Les offres et les tarifs</a></span><span class="page" data-cible="c2"></span></li>
+    <li><span class="num">3</span><span class="lib"><a href="#c3">Estimer le coût de sa création</a></span><span class="page" data-cible="c3"></span></li>
+    <li><span class="num">4</span><span class="lib"><a href="#c4">Demander la création de son entreprise</a></span><span class="page" data-cible="c4"></span></li>
+    <li><span class="num">5</span><span class="lib"><a href="#c5">Accepter sa proposition et la régler</a></span><span class="page" data-cible="c5"></span></li>
+    <li><span class="num">6</span><span class="lib"><a href="#c6">Suivre sa création par son lien personnel</a></span><span class="page" data-cible="c6"></span></li>
+    <li><span class="num">7</span><span class="lib"><a href="#c7">Souscrire en ligne pour une entreprise existante</a></span><span class="page" data-cible="c7"></span></li>
+    <li><span class="num">8</span><span class="lib"><a href="#c8">Le blog et les formations</a></span><span class="page" data-cible="c8"></span></li>
+    <li><span class="num">9</span><span class="lib"><a href="#c9">Contacter le cabinet, demander un service</a></span><span class="page" data-cible="c9"></span></li>
+    <li class="partie">Partie 2 · L'espace client</li>
+    <li><span class="num">10</span><span class="lib"><a href="#c10">Choisir son mot de passe et se connecter</a></span><span class="page" data-cible="c10"></span></li>
+    <li><span class="num">11</span><span class="lib"><a href="#c11">Ma création : suivre, envoyer ses pièces, voir ses versements</a></span><span class="page" data-cible="c11"></span></li>
+    <li><span class="num">12</span><span class="lib"><a href="#c12">L'accueil de l'espace adhérent</a></span><span class="page" data-cible="c12"></span></li>
+    <li><span class="num">13</span><span class="lib"><a href="#c13">Répondre aux demandes du cabinet</a></span><span class="page" data-cible="c13"></span></li>
+    <li><span class="num">14</span><span class="lib"><a href="#c14">Envoyer et retrouver ses justificatifs</a></span><span class="page" data-cible="c14"></span></li>
+    <li><span class="num">15</span><span class="lib"><a href="#c15">Ses échéances, TVA et CNPS : quittance ou paiement par le cabinet</a></span><span class="page" data-cible="c15"></span></li>
+    <li><span class="num">16</span><span class="lib"><a href="#c16">Régler ses honoraires</a></span><span class="page" data-cible="c16"></span></li>
+    <li><span class="num">17</span><span class="lib"><a href="#c17">Les documents remis par le cabinet</a></span><span class="page" data-cible="c17"></span></li>
+    <li><span class="num">18</span><span class="lib"><a href="#c18">Sa déclaration annuelle (DSF)</a></span><span class="page" data-cible="c18"></span></li>
+    <li><span class="num">19</span><span class="lib"><a href="#c19">Sa paie</a></span><span class="page" data-cible="c19"></span></li>
+    <li><span class="num">20</span><span class="lib"><a href="#c20">Son entreprise, son attestation et ses réglages</a></span><span class="page" data-cible="c20"></span></li>
+    <li class="partie">Pour aller plus loin</li>
+    <li><span class="num"></span><span class="lib"><a href="#faq">Questions fréquentes</a></span><span class="page" data-cible="faq"></span></li>
+    <li><span class="num"></span><span class="lib"><a href="#contacts">Pour nous joindre</a></span><span class="page" data-cible="contacts"></span></li>
+    <li><span class="num"></span><span class="lib"><a href="#glossaire">Petit glossaire</a></span><span class="page" data-cible="glossaire"></span></li>
+  </ol>
+</section>
+
+<!-- ═════════════════════════ AVANT DE COMMENCER ═════════════════════════ -->
+<section class="chapitre" id="avant">
+  <div class="chapitre__tete"><h1>Avant de commencer</h1></div>
+  <p>Bienvenue. Ce guide vous accompagne pas à pas sur les deux portes d'entrée en ligne du cabinet CGA Broad Range Consulting Group, centre de gestion agréé installé à Douala.</p>
+
+  <h2>Deux portes, un seul cabinet</h2>
+  <table>
+    <tr><th>La porte</th><th>Pour qui, et pour quoi faire</th></tr>
+    <tr><td>Le site public</td><td>Ouvert à tous, sans compte. Vous y découvrez les services et les prix, vous estimez le coût d'une création, vous déposez une demande, vous acceptez et réglez une proposition, vous suivez votre dossier par un lien personnel, et vous contactez le cabinet.</td></tr>
+    <tr><td>L'espace client</td><td>Réservé aux clients, avec une adresse électronique et un mot de passe. On y entre par le bouton <strong>Espace client</strong> en haut du site. Selon votre situation, il s'ouvre sur <strong>Ma création</strong> (société en cours de création) ou sur l'<strong>espace adhérent</strong> (entreprise suivie par le cabinet).</td></tr>
+  </table>
+
+  <h2>Ce dont vous avez besoin</h2>
+  <ul>
+    <li>Un téléphone ou un ordinateur avec un navigateur récent (Chrome, Firefox, Safari, Edge). Le site et l'espace client s'adaptent à l'écran d'un téléphone : les captures marquées « téléphone » le montrent.</li>
+    <li>Un numéro de téléphone où le cabinet peut vous joindre, idéalement avec WhatsApp.</li>
+    <li>Une adresse électronique : c'est là que vous recevez votre accusé de réception et votre code de dossier, votre proposition, votre lien de suivi et le lien pour choisir votre mot de passe. Elle est obligatoire si vous choisissez un rendez-vous.</li>
+    <li>Pour régler en ligne : un compte mobile money. Vous pouvez toujours régler au guichet du cabinet à la place, en espèces ou par virement.</li>
+  </ul>
+
+  <h2>Comment lire ce guide</h2>
+  <p>Chaque chapitre suit le même plan :</p>
+  <div class="chips"><span class="chip">À quoi ça sert</span><span class="chip">Les étapes, numérotées</span><span class="chip">Une capture de l'écran réel</span><span class="chip">Et ensuite ?</span></div>
+  <p>Les captures ont été prises le 12 novembre 2026, le 17 novembre 2026 pour la page de règlement de la proposition et le courriel de reçu, et le 4 décembre 2026 pour les écrans qui portent les libellés en vigueur (impôt général synthétique, centre de fiscalité locale et des particuliers), l'offre actuelle et la rubrique « Vos numéros », sur la plateforme de démonstration du cabinet, à jour de la dernière version. Les noms (par exemple « EXEMPLE Awa », « EXEMPLE BOUTIQUE SARL » ou « SARL BATIMENT PLUS ») et les montants sont fictifs. Sur votre écran, vous verrez vos propres informations. Sur la plateforme de démonstration, les paiements sont validés d'office : aucun argent ne circule.</p>
+  <div class="note"><b>Votre sécurité.</b> Le cabinet ne vous demandera jamais votre mot de passe, ni par téléphone, ni par WhatsApp, ni par courriel. Un lien d'accès ne vous parvient qu'à l'adresse que le cabinet connaît.</div>
+</section>
+
+<!-- ═════════════════════════ PARTIE 1 ═════════════════════════ -->
+<section class="partie-ouverture">
+  <div class="sur">Partie 1</div>
+  <h1>Le site public</h1>
+  <p>Tout ce que vous pouvez faire sans compte : vous informer, estimer, demander, accepter, régler et suivre. La plupart des démarches tiennent en quelques minutes, depuis votre téléphone.</p>
+</section>
+
+<section class="chapitre" id="c1">
+  <div class="chapitre__tete"><div class="chapitre__num">1</div><h1>Découvrir le site</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>La page d'accueil résume ce que fait le cabinet : création d'entreprise, tenue des comptes et des déclarations, paie, prestations ponctuelles, formations. Elle vous permet aussi de demander à être rappelé en deux champs.</p></div>
+  <ol class="etapes">
+    <li>Ouvrez le site du cabinet. En haut, le bandeau donne les numéros de téléphone, l'adresse <strong>contact@cga-brcgroup.com</strong> et l'agrément du ministère des Finances.</li>
+    <li>Le menu donne accès à <strong>Nos services</strong>, <strong>Devenir adhérent</strong>, <strong>Formations</strong>, <strong>Le CGA</strong>, <strong>Blog</strong>, <strong>Estimation</strong> et <strong>Contactez-nous</strong>. Le sélecteur <strong>FR / EN</strong> change la langue ; le bouton en forme de lune passe en affichage sombre. À droite, <strong>Espace client</strong> ouvre votre espace et <strong>Nous joindre</strong> mène aux moyens de contacter le cabinet.</li>
+    <li>Pour être rappelé tout de suite, utilisez l'encadré <strong>Lancer une démarche</strong> : choisissez votre démarche, indiquez votre nom et votre téléphone ou WhatsApp (l'indicatif +237 est proposé par défaut), puis cliquez sur <strong>Être rappelé</strong>.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/p01-accueil.png" alt=""><figcaption><b>L'accueil.</b> Le menu en haut, l'encadré « Lancer une démarche » à droite, les repères du cabinet en bas.</figcaption></figure>
+  <p>En descendant, vous trouvez les services avec leur prix de départ (« dès 165 000 FCFA » pour une création, « dès 12 500 FCFA par mois » pour l'adhésion et le suivi comptable, etc.), ce que l'adhésion à un centre agréé change pour vous, et les trois étapes d'une démarche.</p>
+  <figure class="ecran"><img src="captures/p02-services.png" alt=""><figcaption><b>Les services.</b> Chaque carte donne un prix de départ et un bouton (Estimer, Adhérer, Demander un devis...).</figcaption></figure>
+  <figure class="ecran"><img src="captures/p03-trois-etapes.png" alt=""><figcaption><b>Comment ça se passe.</b> Vous remplissez le formulaire, un expert prend votre démarche en charge, vous suivez l'avancement en ligne.</figcaption></figure>
+  <h3>Sur téléphone</h3>
+  <p>Sur un téléphone, le menu se replie derrière le bouton à trois traits, en haut à droite. Touchez-le pour l'ouvrir ; le bouton <strong>Espace client</strong> et le numéro du standard sont en bas du menu.</p>
+  <div class="duo">
+    <figure><img src="captures/m01-accueil.png" alt=""><figcaption><b>Téléphone.</b> L'accueil.</figcaption></figure>
+    <figure><img src="captures/m02-menu.png" alt=""><figcaption><b>Téléphone.</b> Le menu ouvert.</figcaption></figure>
+  </div>
+  <h3>L'application mobile</h3>
+  <p>L'accueil et le pied de chaque page mènent à la page <strong>Application mobile</strong>. Elle présente l'application des adhérents pour téléphone Android (version 7 ou plus récente) : déposer une pièce d'une photo, suivre ses échéances, régler par mobile money, relire ses documents même sans réseau. Vous vous y connectez avec l'adresse et le mot de passe de votre espace client (chapitre 10).</p>
+  <p>La version 1.0.2 de l'application est prête, mais son téléchargement public n'est pas encore ouvert : la page affiche <strong>Bientôt disponible au téléchargement</strong>. En attendant, votre chargé de clientèle vous envoie le lien d'installation sur demande, et votre espace client reste ouvert sur le site, depuis tout navigateur. La version 1.0.2 se pose par-dessus une version précédente, sans la désinstaller. Si votre espace est suspendu pour des honoraires impayés, elle le dit (« Votre espace est suspendu ») et vous renvoie vers vos honoraires (chapitre 16).</p>
+  <figure class="ecran"><img src="captures/p30-application.png" alt=""><figcaption><b>La page de l'application.</b> L'encadré « Bientôt disponible au téléchargement » dit comment l'obtenir en attendant ; plus bas, ses écrans et les questions fréquentes (iPhone, usage sans réseau, protection des données).</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Si vous avez demandé à être rappelé, un responsable du cabinet vous appelle au numéro indiqué. Vous pouvez aussi écrire directement sur WhatsApp au 699 902 184.</div>
+</section>
+
+<section class="chapitre" id="c2">
+  <div class="chapitre__tete"><div class="chapitre__num">2</div><h1>Les offres et les tarifs</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Comparer les formules avant d'appeler. Les prix sont affichés sur le site : vous savez à quoi vous attendre.</p></div>
+  <h3>Créer son entreprise</h3>
+  <p>Menu <strong>Nos services</strong>, puis <strong>Créer mon entreprise</strong> (ou l'un des liens « Créer une SARL », « Créer une SAS »... en bas de page). La page présente la prestation (statuts, enregistrement, RCCM, NIU, publication, dépôt au guichet unique), la liste des pièces à prévoir, des exemples de proformas à télécharger en PDF, les questions fréquentes et, en bas, le formulaire de demande (chapitre 4).</p>
+  <figure class="ecran"><img src="captures/p04-creer-entete.png" alt=""><figcaption><b>Créer mon entreprise.</b> Les boutons « Estimer mon projet » et « Être rappelé » sont en tête de page.</figcaption></figure>
+  <figure class="ecran"><img src="captures/p05-pieces-a-fournir.png" alt=""><figcaption><b>Les pièces du dossier.</b> Votre société n'existe pas encore : pas de bail à fournir, il se signera au nom de la société une fois celle-ci créée. Inutile de tout préparer avant de commencer : vous photographierez vos pièces une fois votre dossier ouvert (chapitres 6 et 11).</figcaption></figure>
+  <h3>Devenir adhérent</h3>
+  <p>Menu <strong>Devenir adhérent</strong>. La page explique les avantages de l'adhésion à un centre de gestion agréé (abattement de 50 % sur le bénéfice déclaré, exonération de patente deux ans, contrôle de vos pièces avant dépôt), puis présente les formules :</p>
+  <table>
+    <tr><th>Formule</th><th>Pour qui</th><th>Prix affiché</th></tr>
+    <tr><td>Impôt général synthétique (IGS)</td><td>Chiffre d'affaires jusqu'à 50 millions FCFA</td><td>12 500 FCFA par mois</td></tr>
+    <tr><td>Réel simplifié (« le plus choisi »)</td><td>Chiffre d'affaires de 50 à 100 millions FCFA</td><td>35 000 FCFA par mois</td></tr>
+    <tr><td>Régime du réel</td><td>Au-delà de 100 millions FCFA, hors régime du centre agréé</td><td>Sur devis, selon le volume de pièces</td></tr>
+  </table>
+  <figure class="ecran"><img src="captures/p07-formules.png" alt=""><figcaption><b>Les formules d'adhésion.</b> Chaque carte dit ce qu'elle comprend ; le bouton « Demander mon bulletin d'adhésion » ouvre le formulaire de demande.</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Pour une création, passez à l'estimation (chapitre 3) ou déposez directement votre demande (chapitre 4). Pour une entreprise qui existe déjà, demandez votre bulletin d'adhésion ou souscrivez en ligne (chapitre 7).</div>
+</section>
+
+<section class="chapitre" id="c3">
+  <div class="chapitre__tete"><div class="chapitre__num">3</div><h1>Estimer le coût de sa création</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>L'estimateur calcule en direct ce que coûtera votre création, en séparant les frais officiels (avancés par le cabinet) de ses honoraires. Rien n'est enregistré : vous pouvez essayer autant que vous voulez.</p></div>
+  <ol class="etapes">
+    <li>Cliquez sur <strong>Estimation</strong> dans le menu (ou « Estimer ma création » sur l'accueil).</li>
+    <li>Choisissez la <strong>forme juridique</strong> (Établissement, SARL unipersonnelle, SARL, SAS, SCI, Société anonyme).</li>
+    <li>Indiquez le <strong>capital social</strong> (minimum légal 100 000 FCFA), le <strong>nombre d'associés</strong> et la <strong>ville d'immatriculation</strong>.</li>
+    <li>Cochez si vous le souhaitez l'option « Suivi comptable et fiscal, 12 mois ».</li>
+    <li>Le cadre <strong>Votre estimation</strong> se met à jour à chaque changement : frais officiels, honoraires, total à régler et délai annoncé.</li>
+    <li>Choisissez ensuite : <strong>Télécharger le devis (PDF)</strong>, <strong>Recevoir ce devis par WhatsApp</strong>, ou <strong>Souscrire en ligne</strong>, qui ouvre le formulaire de contact pour transmettre votre demande au cabinet.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/p08-estimation.png" alt=""><figcaption><b>L'estimateur.</b> Les questions à gauche, le détail et le total à droite.</figcaption></figure>
+  <figure class="moyen"><img src="captures/p09-devis-estimatif.png" alt=""><figcaption><b>Le devis estimatif.</b> Le bouton « Imprimer ou enregistrer en PDF » le garde sur votre téléphone ou votre ordinateur.</figcaption></figure>
+  <div class="note"><b>Bon à savoir.</b> Il s'agit d'une estimation fondée sur les tarifs officiels en vigueur, pas d'une facture. Le devis définitif vous est confirmé après examen de votre projet. Des frais de traitement de dossier peuvent être demandés à l'envoi de votre demande (chapitre 4) : ils sont déduits du montant final.</div>
+  <figure class="tel"><img src="captures/m03-estimation.png" alt=""><figcaption><b>Téléphone.</b> L'estimateur se remplit aussi au doigt.</figcaption></figure>
+</section>
+
+<section class="chapitre" id="c4">
+  <div class="chapitre__tete"><div class="chapitre__num">4</div><h1>Demander la création de son entreprise</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Confier votre projet au cabinet. Deux façons de faire : remplir vous-même le formulaire (une dizaine de minutes), ou prendre rendez-vous avec un conseiller qui le remplit avec vous. Ce que vous indiquez ne vous sera pas redemandé au téléphone : votre dossier s'ouvre déjà rempli.</p></div>
+  <h3>Choisir comment avancer</h3>
+  <p>Sur la page <strong>Créer mon entreprise</strong>, descendez jusqu'au formulaire <strong>Demander ce service</strong>. En tête, la question <strong>Comment souhaitez-vous avancer ?</strong> propose deux choix :</p>
+  <ul>
+    <li><strong>Je remplis le formulaire</strong> : vous connaissez votre projet (forme, activités, siège) ;</li>
+    <li><strong>Je préfère un rendez-vous</strong> : un conseiller remplit le dossier avec vous, au cabinet ou en ligne. Les frais de dossier sont les mêmes.</li>
+  </ul>
+  <figure class="etroit"><img src="captures/c00-parcours.png" alt=""><figcaption><b>Les deux parcours.</b> Le formulaire est choisi par défaut.</figcaption></figure>
+
+  <h3>Remplir le formulaire</h3>
+  <ol class="etapes">
+    <li>Le <strong>Service demandé</strong> est déjà rempli. Indiquez votre <strong>nom et prénom</strong> et votre <strong>téléphone</strong>. L'adresse électronique est facultative, mais recommandée : vous y recevrez votre accusé de réception, votre code de dossier, votre proposition, votre lien de suivi et le reçu de chacun de vos versements.</li>
+    <li>Si vous le souhaitez, répondez aux questions de <strong>Votre projet, en quelques réponses</strong>. Toutes sont facultatives ; sous chacune, une aide explique pourquoi elle est posée. On vous demande notamment si vous souhaitez commencer par une consultation, la forme de société, le nom voulu, le nombre d'associés, le capital envisagé, les apports autres que de l'argent, le chiffre d'affaires et le nombre de salariés de la première année, l'adresse du siège, l'activité principale, si des statuts sont déjà rédigés, le loyer mensuel du local, la nationalité du promoteur, une éventuelle profession réglementée ou activité minière, et si la demande est faite pour quelqu'un d'autre.</li>
+    <li>Pour <strong>Où sera installée l'entreprise ?</strong>, choisissez dans l'ordre la <strong>Région</strong>, le <strong>Département</strong>, l'<strong>Arrondissement</strong>, la <strong>Ville ou localité</strong>, puis le <strong>Quartier</strong>. Chaque liste se remplit d'après la précédente. La ville indique au cabinet le centre où déposer le dossier, le quartier le centre des impôts. Votre quartier n'est pas dans la liste ? Choisissez <strong>Autre quartier…</strong> et écrivez-le (de même pour une ville absente).</li>
+    <li>Cochez <strong>J'accepte que le cabinet utilise ces informations pour traiter ma demande</strong>. La seconde case, pour recevoir des messages WhatsApp au sujet de votre demande, est facultative.</li>
+    <li>Cliquez sur <strong>Envoyer ma demande</strong>. Le message <strong>Votre demande est enregistrée : un responsable du cabinet vous rappelle au numéro indiqué</strong> confirme qu'elle est arrivée au cabinet.</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/c01-demande-coordonnees.png" alt=""><figcaption><b>Vos coordonnées.</b> Seuls le nom et le téléphone sont obligatoires.</figcaption></figure>
+    <figure><img src="captures/c02b-localisation.png" alt=""><figcaption><b>Le siège, en cascade.</b> Région, département, arrondissement, ville, quartier.</figcaption></figure>
+  </div>
+  <figure class="etroit"><img src="captures/c03-demande-envoi.png" alt=""><figcaption><b>Le consentement et l'envoi.</b> « Envoyer sur WhatsApp » envoie la même demande par WhatsApp, si vous préférez ce canal.</figcaption></figure>
+  <div class="note"><b>Votre messagerie ne s'ouvre plus.</b> La demande part directement au cabinet : vous n'avez aucun courriel à envoyer. Votre messagerie ne s'ouvre, avec la demande déjà rédigée, que dans un seul cas : si l'enregistrement a échoué (un message en rouge le dit). Envoyez alors ce courriel, ou écrivez sur WhatsApp au 699 902 184.</div>
+
+  <h3>Les frais de traitement de dossier</h3>
+  <p>Juste après l'envoi, deux encadrés apparaissent sous le formulaire :</p>
+  <ul>
+    <li><strong>Joindre un document, si vous le souhaitez</strong> : votre entreprise n'existe pas encore, joignez seulement ce que vous avez déjà (pièce d'identité, statuts ou projet de statuts, extrait de casier judiciaire, plan de localisation...). Le cabinet vous dira ensuite ce qui manque. Un PDF ou une photo, 10 Mo au plus, cinq documents au maximum.</li>
+    <li><strong>Frais de traitement de dossier : 25 000 FCFA</strong>. Ce versement lance l'étude de votre dossier par le cabinet. Il est <strong>déduit</strong> du montant total de votre procédure : vous le retrouverez en moins sur votre proforma.</li>
+  </ul>
+  <ol class="etapes">
+    <li>Dans l'encadré des frais, laissez vide le <strong>Numéro mobile money à débiter</strong> pour utiliser le numéro de votre demande, ou indiquez-en un autre.</li>
+    <li>Cliquez sur <strong>Payer 25 000 FCFA par mobile money</strong>, puis validez la demande de paiement sur votre téléphone avec votre code secret.</li>
+    <li>La page se met à jour d'elle-même : <strong>Vos frais de traitement sont reçus. Merci : un responsable étudie votre dossier.</strong></li>
+    <li>Si vous avez indiqué une adresse électronique, vous recevez aussitôt le courriel <strong>Reçu de votre versement de 25 000 FCFA</strong>, avec votre reçu en PDF joint. Il précise que ces frais seront déduits du montant de la proforma que le cabinet vous adressera après l'étude de votre demande.</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/c04-demande-confirmee.png" alt=""><figcaption><b>Après l'envoi.</b> La confirmation, les pièces suggérées, puis les frais.</figcaption></figure>
+    <figure><img src="captures/c04b-frais-payes.png" alt=""><figcaption><b>Frais reçus.</b> Votre dossier passe à l'étude.</figcaption></figure>
+  </div>
+  <p>Vous pouvez aussi verser ces frais au cabinet, en espèces : la caisse les constate, et le même reçu vous est envoyé par courriel. Votre demande, elle, est enregistrée dans tous les cas, même si le paiement n'aboutit pas tout de suite.</p>
+
+  <h3>Prendre rendez-vous plutôt</h3>
+  <ol class="etapes">
+    <li>Choisissez <strong>Je préfère un rendez-vous</strong>. L'adresse électronique devient obligatoire : la confirmation et votre code de dossier vous y sont envoyés.</li>
+    <li>Sous <strong>Où se tient le rendez-vous ?</strong>, choisissez <strong>Au cabinet</strong> ou <strong>En ligne (visioconférence)</strong>.</li>
+    <li>Sous <strong>Choisissez un créneau</strong>, touchez une heure libre parmi les jours proposés. S'il n'y a aucun créneau libre, appelez le cabinet ou remplissez le formulaire.</li>
+    <li>Cochez le consentement, puis cliquez sur <strong>Envoyer ma demande</strong>. Le site confirme : <strong>Votre rendez-vous est réservé</strong>, avec le jour et l'heure.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/c00b-rendez-vous.png" alt=""><figcaption><b>Le rendez-vous.</b> Le lieu, puis les créneaux libres, jour par jour.</figcaption></figure>
+  <p>Pour un rendez-vous en ligne, le cabinet vous envoie le lien de la visioconférence par courriel ; un rappel vous est envoyé la veille. Un rendez-vous manqué sans prévenir est pénalisé : prévenez le cabinet si vous ne pouvez pas venir.</p>
+
+  <h3>Votre code de dossier</h3>
+  <p>L'accusé de réception envoyé par courriel porte un <strong>code de dossier</strong> (sous la forme K7M4-Q2XP). Si vous déposez plus tard une nouvelle demande pour le même projet (par exemple après votre rendez-vous), cochez dans le formulaire <strong>J'ai déjà un code de dossier (rendez-vous pris, ou frais de dossier déjà payés)</strong> et saisissez-le : la demande rejoint votre dossier, et les frais déjà versés sont retrouvés et déduits de votre proforma.</p>
+  <div class="ensuite"><b>Et ensuite ?</b> La demande est confiée automatiquement à un responsable du cabinet, qui vous appelle sous 48 heures ouvrées pour faire le point. Il vous envoie ensuite votre <strong>proposition</strong> chiffrée par courriel (chapitre 5).</div>
+  <figure class="tel"><img src="captures/m04-demande.png" alt=""><figcaption><b>Téléphone.</b> Le même formulaire, sur un écran de 390 points.</figcaption></figure>
+</section>
+
+<section class="chapitre" id="c5">
+  <div class="chapitre__tete"><div class="chapitre__num">5</div><h1>Accepter sa proposition et la régler</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Après votre échange avec le cabinet, vous recevez par courriel un lien vers votre proposition (proforma), avec le document en PDF joint. Vous y lisez le prix ligne par ligne, vous donnez votre accord, puis vous réglez, en une ou plusieurs fois : par mobile money ou au guichet du cabinet.</p></div>
+  <ol class="etapes">
+    <li>Ouvrez le lien reçu par courriel. Aucun compte n'est nécessaire. La page porte en tête le logo et les coordonnées du cabinet, et en pied ses téléphones, ses implantations et son agrément, comme la proforma imprimée.</li>
+    <li>Lisez le montant et la date de validité du lien (« Lien valable jusqu'au... »), puis <strong>Ce qui compose le prix</strong> : les rubriques (procédure au CFCE, aux impôts, à la CNPS, suivi, DSF...) avec leurs sous-totaux.</li>
+    <li>Le bouton <strong>Lire la proforma détaillée</strong> ouvre le document complet ; <strong>Télécharger la proforma (PDF)</strong> l'enregistre sur votre téléphone ou votre ordinateur, pour le garder ou le transmettre à votre banque.</li>
+    <li>Pour accepter, sous <strong>Donner votre accord</strong>, saisissez <strong>votre nom et votre qualité</strong> (par exemple « EXEMPLE Awa, gérante »), cochez la case d'engagement, puis cliquez sur <strong>J'accepte la proposition</strong>.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/c05-proposition.png" alt=""><figcaption><b>La proposition.</b> L'en-tête du cabinet, le montant, la validité du lien, puis le détail par rubrique.</figcaption></figure>
+  <div class="duo colonnes">
+    <figure><img src="captures/c06-proposition-document.png" alt=""><figcaption><b>Le document.</b> Le lire en ligne, ou le télécharger en PDF.</figcaption></figure>
+    <figure><img src="captures/c07-accord.png" alt=""><figcaption><b>Votre accord.</b> Votre nom, votre qualité, la case à cocher.</figcaption></figure>
+  </div>
+  <h3>Ce que dit la proforma en PDF</h3>
+  <p>Sous le total général, la proforma déduit les <strong>frais de traitement de dossier déjà versés</strong> et donne le <strong>reste à régler</strong>, payable en une ou plusieurs tranches. En rouge, elle indique sa durée de validité et sa date limite (la même que celle du lien), et ce qu'il advient passé ce délai : elle expire, les montants sont revus et une nouvelle proforma est établie. Le bloc <strong>Pour le cabinet</strong> reçoit le cachet du cabinet.</p>
+  <figure class="etroit"><img src="captures/c06c-proforma-pdf.png" alt=""><figcaption><b>Le bas de la proforma.</b> Les frais déduits, le reste à régler, la validité en rouge.</figcaption></figure>
+
+  <h3>Régler, en une ou plusieurs fois</h3>
+  <p>Une fois votre accord donné, la page affiche <strong>Régler votre proposition</strong> : le <strong>Total de la procédure</strong>, les frais de traitement déjà versés, ce qui est <strong>Déjà payé</strong> et le <strong>Reste à payer</strong>.</p>
+  <p>Tant que votre dossier n'a pas démarré, une phrase vous dit quelle somme le fait démarrer, par exemple : « Le cabinet démarre votre dossier dès que <strong>353 500 FCFA</strong> sont versés (70 % du total). Vous pouvez verser cette somme en une fois, ou en plusieurs tranches. Chaque versement vous envoie un reçu par courriel. » Ce pourcentage est fixé par le cabinet ; il est de <strong>70 % du total</strong> par défaut. Les frais de traitement déjà versés comptent dans cette somme : dans l'exemple, après 25 000 FCFA de frais, une tranche de 328 500 FCFA suffit.</p>
+  <ol class="etapes">
+    <li>Laissez vide le <strong>Numéro mobile money à débiter</strong> pour utiliser le numéro de votre demande, ou indiquez-en un autre.</li>
+    <li>Dans <strong>Montant de ce versement (FCFA)</strong>, indiquez le montant de cette tranche, ou laissez vide pour régler tout le reste.</li>
+    <li>Cliquez sur <strong>Payer par mobile money</strong> et validez la demande sur votre téléphone. La page se met à jour d'elle-même.</li>
+    <li>Recommencez plus tard pour les tranches suivantes, jusqu'à ce que la page affiche <strong>Proposition soldée</strong>.</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/c08-regler-proposition.png" alt=""><figcaption><b>Avant le premier versement.</b> Les frais de dossier sont déjà déduits ; la phrase sous le message vert indique la somme qui fait démarrer le dossier.</figcaption></figure>
+    <figure><img src="captures/c08b-proposition-reglee.png" alt=""><figcaption><b>Après une première tranche.</b> « Le cabinet a commencé à traiter votre dossier. » La phrase du seuil a disparu : il est atteint.</figcaption></figure>
+  </div>
+  <p>Vous pouvez aussi régler au cabinet, en espèces ou par virement : les coordonnées figurent sur la proforma détaillée. La caisse constate votre règlement, et la page se met à jour.</p>
+
+  <h3>Le reçu de chaque versement</h3>
+  <figure style="float:right; width:66mm; margin:1mm 0 3mm 6mm"><img src="captures/c15-courriel-recu-versement.png" alt="" style="width:66mm"><figcaption><b>Le courriel de reçu.</b> Après la première tranche, avec le reçu en PDF joint.</figcaption></figure>
+  <p>Chaque somme que vous versez au cabinet, par mobile money ou au guichet, vous vaut un courriel <strong>Reçu de votre versement de … FCFA</strong>, envoyé à l'adresse électronique de votre demande : frais de traitement de dossier, tranche de la proforma ou pénalité (par exemple pour un rendez-vous manqué). Le message rappelle le montant reçu, ce qu'il règle, la référence du reçu (R-…) avec la date et l'heure, puis situe ce versement :</p>
+  <ul>
+    <li>pour une tranche, ce que vous avez versé sur le total et ce qui reste à régler (« Vous avez versé 353 500 FCFA sur 505 000 FCFA ; il reste 151 500 FCFA à régler. »), ou « Votre proforma est entièrement réglée. » pour le dernier versement ;</li>
+    <li>pour les frais de traitement versés à la demande, qu'ils seront déduits du montant de la proforma ;</li>
+    <li>pour une pénalité, qu'elle ne s'impute pas sur le montant de la proforma.</li>
+  </ul>
+  <p>Le reçu en PDF, intitulé <strong>Reçu de versement · Acquitté</strong>, est joint au message. Il reprend votre nom, votre dossier, l'objet du versement, le montant, le mode de règlement avec sa référence et, pour une tranche, le total de la proforma, le versé à ce jour et le reste à régler. Conservez-le : il fait foi de votre versement.</p>
+  <div style="clear:both"></div>
+  <div class="note"><b>Démonstration et période d'essai.</b> Sur la plateforme de démonstration, les paiements sont validés d'office, sans aucun débit. Pendant la période d'essai du site en service, un bandeau en bas de page l'annonce : « Période d'essai : les paiements se valident automatiquement, aucun débit réel n'est effectué. »</div>
+  <div class="ensuite"><b>Et ensuite ?</b> Le cabinet commence dès que la part de démarrage qu'il a fixée est versée (70 % du total par défaut) ; vous n'avez pas à tout payer d'un coup. Votre dossier de création s'ouvre alors, sans autre démarche de votre part : vous recevez un courriel avec votre <strong>lien de suivi personnel</strong> (chapitre 6) et un bouton <strong>Choisir mon mot de passe</strong> pour ouvrir votre espace client (chapitre 10).</div>
+</section>
+
+<section class="chapitre" id="c6">
+  <div class="chapitre__tete"><div class="chapitre__num">6</div><h1>Suivre sa création par son lien personnel</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Voir où en est votre création et envoyer vos pièces, sans mot de passe. Le lien reçu par courriel à l'ouverture du dossier reste valable jusqu'à l'immatriculation de votre société : gardez-le, et ne le transférez pas.</p></div>
+  <figure class="colonne"><img src="captures/c14-courriel-dossier-ouvert.png" alt=""><figcaption><b>Le courriel d'ouverture du dossier.</b> Le lien de suivi, puis le bouton « Choisir mon mot de passe ». Les courriels du cabinet portent tous cette présentation : logo, titre, bouton, adresse en clair si le bouton ne s'ouvre pas, et coordonnées du cabinet en pied.</figcaption></figure>
+  <ol class="etapes">
+    <li>Ouvrez le lien de suivi reçu par courriel.</li>
+    <li>La <strong>frise</strong> montre les six étapes : Règlement, Vos pièces, Statuts, Dépôt, Immatriculation, Remise. L'étape en cours est entourée.</li>
+    <li>L'encadré dit <strong>En ce moment</strong> ce que fait le cabinet, et <strong>De votre côté</strong> ce qu'il attend de vous.</li>
+    <li>Sous <strong>Vos documents</strong>, envoyez d'abord les pièces <strong>à fournir maintenant</strong> : choisissez le fichier (photo ou PDF), puis cliquez sur <strong>Envoyer</strong>. Le compteur (« 0 sur 4 documents à fournir maintenant reçus ») avance. Une pièce marquée « facultatif » ne compte pas.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/c09-suivi-sans-compte.png" alt=""><figcaption><b>Le suivi par lien personnel.</b> La même page que « Ma création » dans l'espace client.</figcaption></figure>
+  <h3>Les pièces de plus tard</h3>
+  <p>Plus bas, la page sépare deux autres groupes de pièces, qui ne bloquent rien aujourd'hui :</p>
+  <ul>
+    <li><strong>Avec le cabinet, pendant la constitution</strong> : statuts signés, bail au nom de la société, procès-verbal de nomination, déclaration de souscription du capital. Elles se préparent avec le cabinet une fois vos statuts prêts ; si vous en avez déjà une (vos propres statuts, par exemple), vous pouvez la déposer.</li>
+    <li><strong>Pour l'immatriculation, après la création</strong> : les pièces qui servent à immatriculer votre entreprise et votre personnel (CNI du gérant, téléphone et adresse électronique de l'entreprise, liste du personnel, cachet de l'entreprise). Pour chaque employé, le cabinet vous demandera aussi ses pièces et ses coordonnées.</li>
+  </ul>
+  <div class="duo">
+    <figure><img src="captures/c09c-pieces-immatriculation.png" alt="" style="max-width:82mm"><figcaption><b>Les pièces de l'immatriculation.</b></figcaption></figure>
+    <figure><img src="captures/m09-suivi-telephone.png" alt=""><figcaption><b>Téléphone.</b> Le suivi, tel qu'il s'ouvre le plus souvent.</figcaption></figure>
+  </div>
+  <div class="ensuite"><b>Et ensuite ?</b> Le cabinet voit chaque pièce dès son envoi et vous dit si l'une d'elles doit être reprise. Il vous écrit à chaque étape franchie. À l'immatriculation, la page affiche vos numéros (RCCM, NIU). Le jour où votre société entre au portefeuille du cabinet, l'espace adhérent s'ajoute à votre compte, sans en créer un second, et un courriel vous le confirme.</div>
+</section>
+
+<section class="chapitre" id="c7">
+  <div class="chapitre__tete"><div class="chapitre__num">7</div><h1>Souscrire en ligne pour une entreprise existante</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Votre entreprise existe déjà et vous voulez la confier au cabinet : vous établissez vous-même un devis au barème du jour, valable trente jours, et vous le réglez en ligne. Cela vaut pour le suivi comptable et fiscal avec adhésion au centre agréé, la paie déléguée ou une formation. La création d'entreprise et les prestations ponctuelles se font sur étude (chapitres 4 et 9).</p></div>
+  <ol class="etapes">
+    <li>Menu <strong>Devenir adhérent</strong>, puis le bouton <strong>Souscrire en ligne</strong> en tête de page (le lien <strong>Souscrire une prestation</strong> de la page de connexion mène aussi à cette page).</li>
+    <li>Sous <strong>Votre devis</strong>, choisissez le <strong>Service</strong> et la <strong>Formule</strong> (par exemple « Impôt général synthétique (IGS) »).</li>
+    <li>Renseignez prénom, nom, adresse électronique, <strong>Téléphone Mobile Money</strong>, dénomination de l'entreprise, <strong>NIU</strong> et chiffre d'affaires annuel, puis cliquez sur <strong>Établir mon devis</strong>. Le NIU s'écrit tel qu'il figure sur votre carte de contribuable : une lettre, douze chiffres, une lettre (par exemple M112600090017R). Un NIU d'une autre forme est refusé, avec le modèle à suivre.</li>
+    <li>Le devis affiche sa référence, sa validité, la formule, le montant <strong>À régler aujourd'hui</strong> et ce qui sera prélevé ensuite à chaque échéance.</li>
+    <li>Cochez <strong>Je m'engage sur ce devis</strong>, puis cliquez sur <strong>Payer et souscrire</strong>, et validez la demande sur votre téléphone.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/p06-adherent-entete.png" alt=""><figcaption><b>Devenir adhérent.</b> « Souscrire en ligne » sous « Demander mon bulletin d'adhésion ».</figcaption></figure>
+  <figure class="ecran"><img src="captures/s02-souscrire-formulaire.png" alt=""><figcaption><b>Le formulaire de souscription.</b></figcaption></figure>
+  <div class="duo colonnes">
+    <figure><img src="captures/s03-devis-en-ligne.png" alt=""><figcaption><b>Votre devis.</b> Le montant du jour, puis l'abonnement.</figcaption></figure>
+    <figure><img src="captures/s04-souscription-payee.png" alt=""><figcaption><b>Paiement validé.</b> Ici en démonstration : aucun argent n'a été débité.</figcaption></figure>
+  </div>
+  <p>Après le paiement, gardez le lien <strong>Suivre ma souscription</strong> : il vous permet de revenir sans compte et indique où en est votre souscription (« Payée », puis l'ouverture de votre accès).</p>
+  <div class="note"><b>Tarif indicatif : le cabinet confirme avant tout paiement.</b> Si le cabinet n'a pas encore arrêté le prix d'une formule, le devis affiche « Tarif indicatif » et propose <strong>Faire confirmer mon prix</strong> au lieu du paiement. Un responsable vous appelle, arrête le prix avec vous, puis vous envoie votre proposition.</div>
+  <div class="ensuite"><b>Et ensuite ?</b> Votre paiement réserve votre adhésion ; il n'est ni rendu ni perdu. Le cabinet vérifie votre identité sur pièces (un NIU figure sur chaque facture, il ne suffit donc pas à prouver que vous représentez l'entreprise) et vous contacte. Il ouvre alors votre accès : vous recevez par courriel le lien pour choisir votre mot de passe (chapitre 10). Votre entreprise rejoint ensuite le portefeuille du cabinet, et votre espace adhérent montre son dossier.</div>
+</section>
+
+<section class="chapitre" id="c8">
+  <div class="chapitre__tete"><div class="chapitre__num">8</div><h1>Le blog et les formations</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Comprendre ce qui change en fiscalité et en gestion, et vous former avec le cabinet.</p></div>
+  <ol class="etapes">
+    <li>Cliquez sur <strong>Blog</strong>. Les articles sont classés par thème ; touchez un thème pour filtrer.</li>
+    <li>Cliquez sur un article pour le lire. Sa date de publication est indiquée ; les boutons de partage (Facebook, WhatsApp, copier le lien) sont en tête d'article.</li>
+    <li>Cliquez sur <strong>Formations</strong> pour voir le calendrier des prochaines sessions (TVA, liasse fiscale, paie et cotisations sociales...), leur lieu, leur durée et leur programme.</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/p10-blog.png" alt=""><figcaption><b>Le blog.</b></figcaption></figure>
+    <figure><img src="captures/p11-article.png" alt=""><figcaption><b>Un article.</b></figcaption></figure>
+  </div>
+  <figure class="ecran"><img src="captures/p14-formations.png" alt=""><figcaption><b>Les formations.</b> Le calendrier des sessions, en agence ou dans vos locaux.</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Pour vous inscrire à une formation, utilisez le formulaire de contact en choisissant « Formation », ou appelez le cabinet. Pour recevoir les nouveautés, inscrivez votre adresse dans le champ <strong>S'inscrire</strong> en bas de chaque page.</div>
+</section>
+
+<section class="chapitre" id="c9">
+  <div class="chapitre__tete"><div class="chapitre__num">9</div><h1>Contacter le cabinet, demander un service</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Poser une question, ou demander une prestation : prestation ponctuelle (DSF, régularisation, assistance en cas de contrôle, business plan), assistance juridique, paie déléguée ou formation.</p></div>
+  <h3>La page Contactez-nous</h3>
+  <ol class="etapes">
+    <li>Cliquez sur <strong>Contactez-nous</strong> (ou sur <strong>Nous joindre</strong>). Trois façons de joindre le cabinet s'affichent : WhatsApp, téléphone, courriel.</li>
+    <li>Pour laisser une demande écrite, remplissez le formulaire <strong>Dites-nous ce dont vous avez besoin</strong> : objet de la demande, nom et prénom, téléphone ou WhatsApp, adresse électronique (facultative), votre message.</li>
+    <li>Cochez l'accord sur l'utilisation de vos informations, puis cliquez sur <strong>Envoyer ma demande</strong>. La demande est enregistrée au cabinet, et WhatsApp s'ouvre avec votre message déjà rédigé, pour échanger directement avec le cabinet si vous le souhaitez.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/p12-contact.png" alt=""><figcaption><b>Les trois façons de nous joindre.</b></figcaption></figure>
+  <figure class="ecran"><img src="captures/p13-contact-formulaire.png" alt=""><figcaption><b>Le formulaire de contact.</b> À droite, « Vous êtes déjà client ? » mène à votre espace client.</figcaption></figure>
+
+  <h3>Demander un service depuis sa fiche</h3>
+  <p>Chaque service du menu <strong>Nos services</strong> (paie déléguée, prestations ponctuelles, assistance juridique, conseil et audit) a sa page, avec en bas le formulaire <strong>Demander ce service</strong>. Le service y est déjà rempli. Indiquez votre nom et votre téléphone, cochez l'accord, puis cliquez sur <strong>Envoyer ma demande</strong> : le message <strong>Votre demande est enregistrée</strong> confirme qu'elle est arrivée au cabinet. Comme pour une création, votre messagerie ne s'ouvre qu'en secours, si l'enregistrement a échoué.</p>
+  <figure class="ecran"><img src="captures/p15-fiche-service.png" alt=""><figcaption><b>Le formulaire d'une fiche de service.</b> Ici, la paie déléguée.</figcaption></figure>
+  <h3>Joindre un document à votre demande</h3>
+  <p>Une fois la demande enregistrée, un encadré <strong>Joindre un document, si vous le souhaitez</strong> apparaît sous le formulaire. Un bail, des statuts, une facture : le cabinet le lira avant de vous rappeler.</p>
+  <ol class="etapes">
+    <li>Choisissez le fichier : un PDF ou une photo, 10 Mo au plus.</li>
+    <li>Cliquez sur <strong>Joindre</strong>. La ligne « ... est jointe à votre demande » confirme l'envoi.</li>
+    <li>Recommencez pour un autre document : cinq au maximum.</li>
+  </ol>
+  <figure class="etroit"><img src="captures/p14-joindre-un-document.png" alt=""><figcaption><b>Joindre un document.</b> Tout est facultatif : la demande est déjà enregistrée.</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Un responsable vous recontacte au numéro indiqué. Si vous êtes déjà client, passez plutôt par votre espace : votre chargé de clientèle y voit vos échanges, vos pièces et vos échéances.</div>
+
+  <h3>Suivre votre prestation : la page « Ma demande »</h3>
+  <p>Pour une prestation ponctuelle (analyse ou rédaction d'un contrat, par exemple), le cabinet vous écrit quand un juriste prend votre demande en charge. Le bouton <strong>Suivre ma demande</strong> du courriel ouvre une page à votre nom, sans mot de passe :</p>
+  <ul>
+    <li>les trois étapes : <strong>Prise en charge</strong>, <strong>Relecture</strong> (un second juriste relit), <strong>Livrée</strong> ;</li>
+    <li>une fois le travail validé, le bouton <strong>Ouvrir mon livrable (PDF)</strong>. Le courriel « Votre livrable est prêt » mène à la même page.</li>
+  </ul>
+  <div class="duo">
+    <figure><img src="captures/p15-ma-demande-en-cours.png" alt=""><figcaption><b>En cours</b> : un juriste instruit votre demande.</figcaption></figure>
+    <figure><img src="captures/p16-ma-demande-livree.png" alt=""><figcaption><b>Livrée</b> : relue, validée, prête à ouvrir.</figcaption></figure>
+  </div>
+  <div class="attention"><b>Ce lien vous est personnel.</b> Ne le transférez pas : il ouvre votre demande et son livrable.</div>
+</section>
+
+<!-- ═════════════════════════ PARTIE 2 ═════════════════════════ -->
+<section class="partie-ouverture">
+  <div class="sur">Partie 2</div>
+  <h1>L'espace client</h1>
+  <p>Votre espace personnel, avec mot de passe. Il s'ouvre sur « Ma création » tant que votre société est en cours de création, puis sur l'espace adhérent quand le cabinet suit votre entreprise : pièces, échéances, honoraires, documents, DSF, paie, attestation d'adhésion.</p>
+</section>
+
+<section class="chapitre" id="c10">
+  <div class="chapitre__tete"><div class="chapitre__num">10</div><h1>Choisir son mot de passe et se connecter</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Ouvrir votre espace la première fois, puis vous y reconnecter. Votre compte est créé par le cabinet (à l'ouverture de votre dossier de création, ou à l'ouverture de votre accès après une souscription en ligne) : vous n'avez pas à vous inscrire.</p></div>
+  <h3>La première fois : choisir son mot de passe</h3>
+  <ol class="etapes">
+    <li>Ouvrez le courriel du cabinet et cliquez sur <strong>Choisir mon mot de passe</strong>.</li>
+    <li>Saisissez votre <strong>nouveau mot de passe</strong>, puis répétez-le dans <strong>Confirmer</strong>. L'icône en forme d'oeil, au bout du champ, affiche ce que vous tapez.</li>
+    <li>Cliquez sur <strong>Créer mon espace</strong>. Vous arrivez sur la page de connexion : connectez-vous avec votre adresse et ce mot de passe.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/c10-choisir-mot-de-passe.png" alt=""><figcaption><b>Choisir son mot de passe.</b> Personne au cabinet ne connaîtra ce mot de passe. Le lien ne fonctionne qu'une fois.</figcaption></figure>
+  <h3>Les fois suivantes : se connecter</h3>
+  <ol class="etapes">
+    <li>Sur le site, cliquez sur <strong>Espace client</strong> (en haut à droite).</li>
+    <li>Saisissez votre <strong>adresse électronique</strong> et votre <strong>mot de passe</strong>, puis cliquez sur <strong>Se connecter</strong>.</li>
+    <li>Vous arrivez directement dans votre espace : « Ma création » ou l'espace adhérent, selon votre situation.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/a01-connexion.png" alt=""><figcaption><b>La connexion.</b> La même porte pour tous ; votre espace est choisi après la connexion.</figcaption></figure>
+  <h3>Mot de passe oublié</h3>
+  <ol class="etapes">
+    <li>Sur la page de connexion, cliquez sur <strong>Mot de passe oublié ?</strong></li>
+    <li>Saisissez l'adresse de votre compte, puis cliquez sur <strong>Recevoir un lien</strong>.</li>
+    <li>Ouvrez le courriel reçu et choisissez un nouveau mot de passe. Ce lien est valable deux heures.</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/a02-mot-de-passe-oublie.png" alt=""><figcaption><b>Mot de passe oublié.</b></figcaption></figure>
+    <figure><img src="captures/m05-connexion.png" alt="" style="width:46mm"><figcaption><b>Téléphone.</b> La connexion.</figcaption></figure>
+  </div>
+  <div class="ensuite"><b>Pas reçu de lien ?</b> Votre lien de connexion vous est envoyé par courriel dès votre souscription réglée. Si vous ne l'avez pas reçu, appelez votre chargé de clientèle : il vous le renvoie à l'adresse connue du cabinet. Pour vous déconnecter, utilisez le bouton <strong>Se déconnecter</strong> en haut de votre espace.</div>
+</section>
+
+<section class="chapitre" id="c11">
+  <div class="chapitre__tete"><div class="chapitre__num">11</div><h1>Ma création : suivre, envoyer ses pièces, voir ses versements</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Tant que votre société est en cours de création, votre espace s'ouvre sur « Ma création ». Vous y voyez l'avancement, vous y envoyez les documents demandés comme par votre lien personnel (chapitre 6), et vous y retrouvez ce que vous avez payé et ce qui reste à régler.</p></div>
+  <ol class="etapes">
+    <li>Connectez-vous. La page « Ma création » s'ouvre avec le nom de votre future société et sa forme.</li>
+    <li>Lisez la frise des six étapes et l'encadré <strong>En ce moment / De votre côté</strong>.</li>
+    <li>Sous <strong>Vos documents</strong>, pour chaque pièce à fournir maintenant : cliquez sur le champ de fichier, choisissez une photo nette ou un PDF (sur téléphone, vous pouvez prendre la photo directement). Un aperçu s'affiche, avec un bouton <strong>Retirer</strong> si vous vous êtes trompé.</li>
+    <li>Cliquez sur <strong>Envoyer</strong>. La pièce quitte la liste et le compteur avance (« 1 sur 4 documents à fournir maintenant reçus »). Une pièce marquée « facultatif » ne compte pas.</li>
+    <li>Plus bas, les pièces <strong>Avec le cabinet, pendant la constitution</strong> et <strong>Pour l'immatriculation, après la création</strong> se déposent au même endroit, le moment venu.</li>
+  </ol>
+  <figure class="ecran"><img src="captures/c11-ma-creation.png" alt=""><figcaption><b>Ma création.</b> La frise, l'encadré, puis les documents à fournir maintenant.</figcaption></figure>
+  <div class="duo colonnes">
+    <figure><img src="captures/c12-envoyer-piece.png" alt=""><figcaption><b>Avant l'envoi.</b> Le fichier choisi, son aperçu et le bouton « Retirer ».</figcaption></figure>
+    <figure><img src="captures/c13-piece-recue.png" alt=""><figcaption><b>Après l'envoi.</b> Le compteur a avancé.</figcaption></figure>
+  </div>
+  <h3>Vos numéros et le justificatif de la DGI</h3>
+  <p>Dès que votre société est immatriculée, la rubrique <strong>Vos numéros</strong> apparaît sur « Ma création » : le <strong>RCCM</strong> et le <strong>numéro de contribuable</strong> (NIU), puis la patente et le numéro CNPS quand ils sont délivrés, chacun avec sa date d'obtention. Le cabinet y joint le <strong>justificatif de la DGI</strong>, la capture du site de la Direction générale des impôts qui affiche votre NIU et votre RCCM : cliquez sur son nom pour l'ouvrir ou le télécharger, et gardez-le avec vos papiers. Le NIU suit toujours la même forme (une lettre, douze chiffres, une lettre, par exemple M112600090017R), et le RCCM celle de RC/DLA/2026/B/9001.</p>
+  <figure class="etroit"><img src="captures/c16-vos-numeros.png" alt=""><figcaption><b>Vos numéros.</b> Le RCCM et le NIU avec leurs dates, puis le justificatif de la DGI à télécharger (ici, un spécimen).</figcaption></figure>
+  <h3>Vos versements, votre proforma et vos reçus</h3>
+  <p>En bas de la page, <strong>Vos versements</strong> récapitule le <strong>Total de la procédure</strong>, les frais de dossier versés, ce qui est <strong>Payé</strong> et le <strong>Reste à payer</strong> (ou « Soldé » quand tout est réglé). Ces montants s'affichent une fois la proforma transmise, après votre échange avec le cabinet. Dessous, <strong>Proforma et reçu</strong> donne la <strong>Proforma (PDF)</strong> et, dès que votre dossier a démarré, la ligne <strong>Règlement constaté le…</strong> avec son <strong>Reçu (PDF)</strong>. Le reçu de chaque versement, lui, vous parvient par courriel au moment du versement, PDF joint (chapitre 5) : gardez ces messages.</p>
+  <figure class="etroit"><img src="captures/c11c-versements.png" alt=""><figcaption><b>Vos versements.</b> Ici, après une première tranche : 353 500 FCFA payés, 151 500 FCFA restent à régler.</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> La juriste du cabinet reçoit vos pièces au dossier (y compris celles que vous lui envoyez par WhatsApp, qu'elle y verse elle-même). Elle rédige les statuts, dépose le dossier, suit l'immatriculation et vous remet les documents de votre société. Le cabinet vous écrit à chaque étape franchie : vous n'avez pas besoin de revenir vérifier. Quand votre société entre au portefeuille du cabinet, l'espace adhérent s'ajoute à votre compte.</div>
+</section>
+
+<section class="chapitre" id="c12">
+  <div class="chapitre__tete"><div class="chapitre__num">12</div><h1>L'accueil de l'espace adhérent</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>En un coup d'oeil : ce que le cabinet attend de vous, vos échéances, vos derniers envois, la fiche de votre entreprise.</p></div>
+  <p>L'accueil se lit de haut en bas :</p>
+  <ul>
+    <li>une <strong>alerte</strong> en tête quand il manque des justificatifs (avec le bouton <strong>Envoyer un justificatif</strong>) ;</li>
+    <li><strong>Ce qu'on attend de vous</strong> : les demandes du cabinet (chapitre 13) ;</li>
+    <li><strong>Envoyer un justificatif</strong> (chapitre 14) ;</li>
+    <li><strong>Du nouveau sur votre dossier</strong> : les dernières nouvelles (échéance à venir, honoraires en retard...), avec le bouton <strong>Tout marquer comme lu</strong> ;</li>
+    <li><strong>Votre mois</strong> : le nombre de justificatifs envoyés ; les montants s'affichent une fois le mois revu par le cabinet ;</li>
+    <li><strong>Mes échéances</strong> (chapitre 15) et <strong>Mes derniers envois</strong> ;</li>
+    <li>la fiche de votre <strong>entreprise</strong> : NIU, régime fiscal, centre de rattachement, TVA, adhésion, exercice en cours.</li>
+  </ul>
+  <p>En bas de l'écran, une barre d'onglets reste toujours visible : <strong>Accueil</strong>, <strong>Justificatifs</strong>, <strong>Échéances</strong>, <strong>Honoraires</strong>, <strong>Ma paie</strong>, <strong>Documents</strong>, <strong>Entreprise</strong>. Les <strong>Réglages</strong> sont en haut, à côté de <strong>Se déconnecter</strong>.</p>
+  <div class="duo colonnes">
+    <figure><img src="captures/a03-accueil-espace.png" alt=""><figcaption><b>L'accueil, sur ordinateur.</b></figcaption></figure>
+    <figure><img src="captures/m06-espace.png" alt="" style="width:50mm"><figcaption><b>Téléphone.</b> Sur un écran étroit, faites glisser la barre d'onglets pour voir les derniers.</figcaption></figure>
+  </div>
+</section>
+
+<section class="chapitre" id="c13">
+  <div class="chapitre__tete"><div class="chapitre__num">13</div><h1>Répondre aux demandes du cabinet</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Quand le cabinet a besoin d'une pièce (une facture à corriger, un relevé bancaire...), la demande apparaît dans <strong>Ce qu'on attend de vous</strong>, avec la date attendue et ce que vous devez faire. Vous répondez en un geste, sans passer par WhatsApp.</p></div>
+  <ol class="etapes">
+    <li>Lisez la demande : son objet, la date attendue (en rouge si elle est passée) et, dans l'encadré, <strong>Ce que vous devez faire</strong>.</li>
+    <li>Si vous avez la pièce, envoyez-la (chapitre 14).</li>
+    <li>Sinon, répondez par un bouton : <strong>Je l'aurai la semaine prochaine</strong> ou <strong>Je n'ai pas ce document</strong>. Votre réponse s'affiche en vert sous la demande, avec sa date.</li>
+    <li>Pour préciser quelque chose, cliquez sur <strong>Écrire un message au cabinet</strong>.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a04-attendu.png" alt=""><figcaption><b>Ce qu'on attend de vous.</b> Ici, deux factures à faire corriger par le fournisseur et un relevé bancaire.</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Votre réponse arrive directement dans le dossier. La demande disparaît quand la pièce est reçue ou que le cabinet la clôt.</div>
+</section>
+
+<section class="chapitre" id="c14">
+  <div class="chapitre__tete"><div class="chapitre__num">14</div><h1>Envoyer et retrouver ses justificatifs</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Transmettre au cabinet vos factures d'achat et de vente, relevés et autres pièces, chaque mois, en photo ou en PDF. C'est ce qui permet de tenir vos comptes et de préparer vos déclarations.</p></div>
+  <ol class="etapes">
+    <li>Sur l'accueil, allez à <strong>Envoyer un justificatif</strong> (ou touchez le bouton de l'alerte).</li>
+    <li>Dans <strong>Le document</strong>, choisissez un fichier : photo ou PDF, 20 Mo au plus. Sur téléphone, le second champ <strong>Prendre une photo avec le téléphone</strong> ouvre directement l'appareil photo.</li>
+    <li>Si besoin, cliquez sur <strong>Préciser (facultatif)</strong> pour ajouter un mot.</li>
+    <li>Cliquez sur <strong>Envoyer au cabinet</strong>.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a05-envoyer-justificatif.png" alt=""><figcaption><b>Envoyer un justificatif.</b></figcaption></figure>
+  <h3>Retrouver ses envois</h3>
+  <p><strong>Mes derniers envois</strong>, sur l'accueil, montre vos dernières pièces avec leur état : <strong>REÇUE</strong> (arrivée au cabinet), <strong>LUE</strong> (lue par le cabinet, avec le fournisseur, la date et le montant). Les boutons <strong>Aperçu</strong> et <strong>Télécharger</strong> ouvrent la pièce. L'onglet <strong>Justificatifs</strong> les range mois par mois : recherchez un fournisseur, choisissez le mois et le statut (à corriger, reçu, enregistré, gardé au dossier), puis cliquez sur <strong>Afficher</strong>.</p>
+  <div class="duo colonnes">
+    <figure><img src="captures/a06-derniers-envois.png" alt=""><figcaption><b>Mes derniers envois.</b></figcaption></figure>
+    <figure><img src="captures/a07-justificatifs.png" alt=""><figcaption><b>L'onglet Justificatifs.</b></figcaption></figure>
+  </div>
+  <div class="ensuite"><b>Et ensuite ?</b> Le cabinet lit la pièce, contrôle sa conformité et l'enregistre dans vos comptes. Si elle doit être corrigée, une demande apparaît dans « Ce qu'on attend de vous ». Les envois faits sans réseau depuis l'application mobile restent sur votre téléphone jusqu'au retour du réseau.</div>
+</section>
+
+<section class="chapitre" id="c15">
+  <div class="chapitre__tete"><div class="chapitre__num">15</div><h1>Ses échéances, TVA et CNPS : quittance ou paiement par le cabinet</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Voir ce que votre entreprise doit à l'administration (TVA, acomptes d'impôt, retenues sur salaires, cotisations CNPS...), pour quand, et ce qui est déjà déposé. Puis, quand vous avez payé, envoyer la quittance ; ou, si vous l'avez confié au cabinet, lui remettre les fonds.</p></div>
+  <ol class="etapes">
+    <li>Touchez l'onglet <strong>Échéances</strong>. Chaque ligne donne l'obligation, la période et son état : <strong>En retard de x jours</strong> (rouge), à venir, ou <strong>Déposée le ...</strong> avec le montant (vert).</li>
+    <li>Touchez une échéance pour ouvrir sa fiche : la situation, <strong>De quoi s'agit-il ?</strong> (une explication simple et ce qu'un retard coûte), la période précédente et la prochaine échéance.</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/a08-echeances.png" alt=""><figcaption><b>Mes échéances.</b></figcaption></figure>
+    <figure><img src="captures/a09-echeance-detail.png" alt=""><figcaption><b>La fiche d'une échéance.</b></figcaption></figure>
+  </div>
+  <h3>Vous payez vous-même : envoyez la quittance</h3>
+  <ol class="etapes">
+    <li>Réglez au guichet de votre centre des impôts ou de la CNPS. Le paiement en ligne de l'impôt n'est pas encore ouvert dans l'espace.</li>
+    <li>Dans la fiche de l'échéance, section <strong>Vous avez réglé ?</strong> (ou « Vous avez réglé vous-même ? »), choisissez la photo ou le PDF de la quittance.</li>
+    <li>Cliquez sur <strong>J'ai déjà payé : envoyer la preuve</strong>.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a10-envoyer-quittance.png" alt=""><figcaption><b>Envoyer sa quittance.</b></figcaption></figure>
+  <h3>Vous avez confié le paiement au cabinet</h3>
+  <p>Si vous avez signé un mandat avec le cabinet pour qu'il paie une obligation à votre place, la fiche affiche <strong>Le cabinet paie pour vous</strong>. Le cabinet arrête le montant et vous l'indique ; vous lui remettez alors les fonds, par mobile money depuis la fiche, ou au guichet du cabinet. Ces fonds sont suivis à part de vos honoraires. Le cabinet paie l'administration dès réception.</p>
+  <div class="ensuite"><b>Et ensuite ?</b> Le cabinet vérifie la quittance. Validée, l'échéance passe à <strong>Payée : quittance vérifiée par le cabinet</strong>. Refusée, la fiche affiche le motif (« Quittance refusée : ... ») et vous pouvez en envoyer une autre. Sous mandat, vous lisez d'abord « Fonds reçus par le cabinet », puis « Payée » quand le cabinet a porté la quittance de l'administration. Vous êtes prévenu par courriel à chaque étape.</div>
+</section>
+
+<section class="chapitre" id="c16">
+  <div class="chapitre__tete"><div class="chapitre__num">16</div><h1>Régler ses honoraires</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Voir ce que vous devez au cabinet selon votre contrat, télécharger vos notes d'honoraires et vos reçus, et régler par mobile money ou au guichet.</p></div>
+  <ol class="etapes">
+    <li>Touchez l'onglet <strong>Honoraires</strong>. En tête, le rappel de votre contrat (par exemple « 45 000 FCFA par mois, payables en début de période ») et le montant <strong>À régler aujourd'hui</strong>, dont les périodes en retard. Un bandeau prévient si le traitement du dossier risque d'être suspendu faute de règlement.</li>
+    <li>Sous <strong>À régler</strong>, chaque période indique son montant, son état (<strong>En retard</strong>, <strong>À régler</strong>) et sa <strong>Note d'honoraires (PDF)</strong>.</li>
+    <li>Pour régler par mobile money, cliquez sur <strong>Payer ... FCFA par mobile money</strong>, vérifiez le <strong>numéro mobile money à débiter</strong>, puis cliquez sur <strong>Recevoir la demande de ... FCFA</strong>. Validez la demande sur votre téléphone avec votre code ; la page se met à jour toute seule.</li>
+    <li>Vous pouvez aussi régler au cabinet, en espèces ou par virement : la responsable de caisse le constate et la ligne passe à « Réglée ».</li>
+  </ol>
+  <div class="duo colonnes">
+    <figure><img src="captures/a11-honoraires.png" alt=""><figcaption><b>Mes honoraires.</b></figcaption></figure>
+    <figure><img src="captures/a12-payer-mobile-money.png" alt=""><figcaption><b>Le paiement mobile money.</b> Le numéro à débiter, puis la demande.</figcaption></figure>
+  </div>
+  <figure class="colonne"><img src="captures/a13-echeancier-honoraires.png" alt=""><figcaption><b>L'échéancier.</b> Les périodes à venir, puis les périodes réglées, avec le mode (guichet ou mobile money), la référence et le reçu en PDF.</figcaption></figure>
+  <div class="note"><b>Démonstration.</b> Sur la plateforme de démonstration, la demande mobile money ne débite rien : un message l'indique, faute d'identifiants marchands.</div>
+  <div class="ensuite"><b>Et ensuite ?</b> Une fois le règlement constaté, la période passe à <strong>Réglée</strong>, son <strong>Reçu (PDF)</strong> apparaît et vous recevez un courriel.</div>
+  <h3>En cas de retard : avis, préavis, puis suspension de l'accès</h3>
+  <p>Le cabinet vous prévient par étapes, par courriel, avec chaque fois le lien vers « Mes honoraires » et les moyens de paiement :</p>
+  <ol class="etapes">
+    <li><strong>Avis</strong> : une échéance est à régler, puis, si elle n'est pas réglée, elle est signalée en retard (dans le courriel, et dans « Du nouveau sur votre dossier »).</li>
+    <li><strong>Préavis</strong> : quinze jours avant la suspension, un bandeau s'affiche en tête de chaque page de votre espace : <strong>Votre espace sera suspendu le</strong> (date), avec le montant dû et le lien <strong>Régler mes honoraires</strong>.</li>
+    <li><strong>Suspension</strong> : trois mois après la date où la plus ancienne échéance impayée était due, l'accès à votre espace est suspendu. Seule la page <strong>Mes honoraires</strong> reste ouverte, pour lire et régler ce qui est dû ; les autres pages affichent <strong>Votre espace est suspendu</strong> et le lien <strong>Voir et régler mes honoraires</strong>.</li>
+  </ol>
+  <div class="note"><b>Rassurez-vous.</b> Pendant la suspension, le cabinet continue de suivre votre dossier. L'accès se rouvre dès le règlement des honoraires impayés, ou avec l'accord du cabinet. Une difficulté passagère ? Parlez-en à votre chargé de clientèle avant la date indiquée.</div>
+</section>
+
+<section class="chapitre" id="c17">
+  <div class="chapitre__tete"><div class="chapitre__num">17</div><h1>Les documents remis par le cabinet</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Retrouver les reçus de dépôt de vos déclarations, faites par le cabinet pour votre compte : TVA, acomptes, retenues sur salaires, cotisations CNPS, déclaration annuelle.</p></div>
+  <ol class="etapes">
+    <li>Touchez l'onglet <strong>Documents</strong>.</li>
+    <li>Chaque ligne <strong>Reçu de dépôt</strong> indique l'obligation, la période, la date de dépôt et le montant. Les plus récents sont en haut.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a14-documents.png" alt=""><figcaption><b>Mes documents.</b></figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Gardez ces reçus : ils prouvent que la déclaration a été déposée à temps. Les documents de votre création (statuts, RCCM, NIU) vous sont remis par le cabinet à la dernière étape de la formalité.</div>
+</section>
+
+<section class="chapitre" id="c18">
+  <div class="chapitre__tete"><div class="chapitre__num">18</div><h1>Sa déclaration annuelle (DSF)</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Chaque année, après la clôture de l'exercice, le cabinet établit votre déclaration statistique et fiscale et la dépose sur le portail de la DGI. Il lui faut quelques pièces que vous seul détenez : elles se versent ici.</p></div>
+  <ol class="etapes">
+    <li>Ouvrez <strong>Ma déclaration annuelle (DSF)</strong> depuis l'accueil (lien sous la fiche de l'entreprise) ou depuis l'onglet Entreprise.</li>
+    <li>Chaque exercice s'affiche avec son état. L'exercice le plus récent est ouvert : date de clôture, état du dépôt, accusé de la DGI s'il existe, et la liste des pièces.</li>
+    <li>Pour une pièce à fournir, versez le fichier demandé. Les pièces « établies par le cabinet ou sans objet » n'attendent rien de vous.</li>
+    <li>Cliquez sur un exercice plus ancien pour le déplier.</li>
+  </ol>
+  <p>Tant que la DSF n'est pas déposée, l'écran donne la <strong>date limite de dépôt</strong> : le 15 mars pour la DGE, le 15 avril pour un CIME, le 15 mai pour un CFLP. Une entreprise à l'<strong>impôt général synthétique (IGS)</strong> dont le chiffre d'affaires reste sous le seuil n'a pas de DSF à déposer : l'exercice l'indique (« aucune DSF à déposer ») et aucune pièce n'est demandée.</p>
+  <figure class="colonne"><img src="captures/a15-dsf.png" alt=""><figcaption><b>Ma DSF.</b> Ici, l'exercice 2025 est déposé et la DGI a délivré son accusé de réception.</figcaption></figure>
+  <div class="ensuite"><b>Et ensuite ?</b> Le cabinet prépare la DSF, la fait valider, puis la dépose. Pensez aussi à compléter la <strong>fiche de votre déclaration annuelle</strong> dans l'onglet Entreprise (chapitre 20) : coordonnées, banque, signataire, codes d'activité.</div>
+</section>
+
+<section class="chapitre" id="c19">
+  <div class="chapitre__tete"><div class="chapitre__num">19</div><h1>Sa paie</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Si le cabinet tient la paie de vos salariés, l'onglet <strong>Ma paie</strong> montre, pour le mois, ce que vous devez verser et le bulletin de chaque salarié.</p></div>
+  <ol class="etapes">
+    <li>Touchez l'onglet <strong>Ma paie</strong>. Le mois affiché est le dernier calculé.</li>
+    <li><strong>Ce que vous devez verser</strong> : le total, dont la part CNPS, la date limite, l'effectif déclaré, la masse salariale brute, les retenues salariales et les charges patronales.</li>
+    <li><strong>Votre personnel</strong> : chaque salarié, son poste, son salaire ; le lien <strong>Son bulletin</strong> ouvre son bulletin de paie.</li>
+    <li>Si un encadré signale que le <strong>groupe de risque CNPS</strong> n'est pas renseigné, cliquez sur <strong>Enregistrer le groupe</strong> et indiquez celui de la notification de la CNPS.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a16-paie.png" alt=""><figcaption><b>Ma paie.</b></figcaption></figure>
+  <div class="note"><b>À lire attentivement.</b> Si un encadré indique « Les taux employés n'ont pas encore été validés sur le texte », les bulletins sont calculés avec des valeurs que le cabinet doit encore confirmer : ils ne sont pas opposables en l'état. Attendez la confirmation du cabinet avant de les remettre à vos salariés.</div>
+</section>
+
+<section class="chapitre" id="c20">
+  <div class="chapitre__tete"><div class="chapitre__num">20</div><h1>Son entreprise, son attestation et ses réglages</h1></div>
+  <div class="sert"><b>À quoi ça sert</b><p>Vérifier ce que le cabinet sait de votre entreprise, joindre votre interlocuteur, signaler un changement, télécharger votre attestation d'adhésion, suivre vos documents à échéance, compléter la fiche de votre DSF, et choisir quand être prévenu de vos échéances.</p></div>
+  <h3>Mon entreprise</h3>
+  <ol class="etapes">
+    <li>Touchez l'onglet <strong>Entreprise</strong> : forme, activité, NIU, RCCM, adresse, centre des impôts (par exemple « Centre de fiscalité locale et des particuliers (CFLP) »), gérant, numéro d'adhésion au CGA, puis <strong>Votre régime fiscal</strong> expliqué simplement.</li>
+    <li><strong>Votre chargé(e) de clientèle</strong> : son nom et le bouton <strong>Écrire</strong>.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a17-entreprise.png" alt=""><figcaption><b>Mon entreprise.</b></figcaption></figure>
+  <h3>Signaler un changement</h3>
+  <ol class="etapes">
+    <li>Dans <strong>Signaler un changement</strong>, choisissez ce qui change : adresse, gérant ou dirigeant, activité, numéro de téléphone, autre changement.</li>
+    <li>Décrivez le changement en quelques mots, puis cliquez sur <strong>Signaler au cabinet</strong>.</li>
+  </ol>
+  <p>Vous ne modifiez rien vous-même : le cabinet fait les démarches. Une nouvelle adresse peut changer votre centre des impôts, donc vos dates limites ; le cabinet vérifie.</p>
+  <h3>Votre attestation d'adhésion</h3>
+  <p>Dans l'onglet <strong>Entreprise</strong>, la section <strong>Votre attestation d'adhésion</strong> rappelle votre numéro d'adhésion au Centre. Cliquez sur <strong>Télécharger mon attestation (PDF)</strong> : le document est établi à la date du jour, tant que votre adhésion est en cours. Il atteste votre adhésion, à présenter à votre centre des impôts ou à un fournisseur, et porte une référence et une empreinte qui permettent d'en vérifier l'authenticité auprès du Centre.</p>
+  <div class="duo colonnes">
+    <figure><img src="captures/a21-attestation.png" alt=""><figcaption><b>Dans Mon entreprise.</b> Le lien de téléchargement.</figcaption></figure>
+    <figure><img src="captures/a23-attestation-pdf.png" alt=""><figcaption><b>L'attestation en PDF.</b> Dénomination, NIU, RCCM, régime, numéro et date d'adhésion.</figcaption></figure>
+  </div>
+  <div class="note"><b>Pour le précompte réduit sur vos achats.</b> L'attestation le rappelle : la preuve de l'adhésion est apportée par l'inscription de votre entreprise au fichier des adhérents publié sur le site de la Direction générale des impôts.</div>
+  <h3>Vos documents à échéance</h3>
+  <p>La section <strong>Vos documents à échéance</strong> suit vos attestations datées, comme l'attestation de conformité fiscale. Le cabinet et vous êtes prévenus avant qu'elles expirent. Quand vous obtenez la nouvelle, enregistrez-la : choisissez le <strong>Document</strong>, la date <strong>Délivré le</strong>, la date <strong>Expire le</strong> (laissée vide, elle est calculée d'après la durée de validité du document), une référence si vous le souhaitez, puis cliquez sur <strong>Enregistrer</strong>.</p>
+  <figure class="colonne"><img src="captures/a22-documents-a-echeance.png" alt=""><figcaption><b>Vos documents à échéance.</b></figcaption></figure>
+  <h3>Fiche de votre déclaration annuelle (DSF)</h3>
+  <p>La DSF demande des informations que le cabinet ne connaît pas toujours. La fiche liste ce qui manque (<strong>À compléter</strong>), puis propose les champs : téléphone et courriel de l'entreprise, boîte postale, ville et adresse du siège, numéro CNPS employeur, signataire des états financiers et sa qualité, banque et numéro de compte, activités avec leur code NACAM. Renseignez-les une fois : le cabinet les relit et les reprend chaque année. Si votre entreprise <strong>n'a pas de compte bancaire</strong>, cochez la case correspondante : la banque et le numéro de compte ne vous sont plus demandés, et aucun rapprochement bancaire n'est attendu.</p>
+  <div class="duo colonnes">
+    <figure><img src="captures/a18-signaler-changement.png" alt=""><figcaption><b>Signaler un changement.</b></figcaption></figure>
+    <figure><img src="captures/a19-fiche-dsf.png" alt=""><figcaption><b>La fiche de la DSF.</b></figcaption></figure>
+  </div>
+  <h3>Réglages : les rappels avant les échéances</h3>
+  <ol class="etapes">
+    <li>Cliquez sur <strong>Réglages</strong>, en haut de l'espace.</li>
+    <li>Laissez cochée la case <strong>Me prévenir avant mes échéances, par courriel et dans mon espace</strong>, et cochez combien de jours avant (7, 3, 2 ou 1 jour).</li>
+    <li>Cliquez sur <strong>Enregistrer mes rappels</strong>.</li>
+  </ol>
+  <figure class="colonne"><img src="captures/a20-reglages.png" alt=""><figcaption><b>Réglages.</b> La section « Aide et questions » mène à votre interlocuteur.</figcaption></figure>
+  <div class="note"><b>Pas encore disponible.</b> L'option « Recevoir aussi par WhatsApp » est affichée mais pas encore active : le compte d'envoi WhatsApp du cabinet n'est pas encore ouvert. Les rappels partent par courriel et dans votre espace.</div>
+  <div style="break-inside: avoid"><h3>Sur téléphone</h3>
+  <div class="duo">
+    <figure><img src="captures/m07-honoraires.png" alt=""><figcaption><b>Téléphone.</b> Mes honoraires.</figcaption></figure>
+    <figure><img src="captures/m08-echeances.png" alt=""><figcaption><b>Téléphone.</b> Mes échéances.</figcaption></figure>
+  </div></div>
+</section>
+
+<!-- ═════════════════════════ FAQ ═════════════════════════ -->
+<section class="chapitre faq" id="faq">
+  <div class="chapitre__tete"><h1>Questions fréquentes</h1></div>
+  <h3>Dois-je créer un compte pour demander une création d'entreprise ?</h3>
+  <p>Non. Le formulaire du site suffit, avec votre nom et votre téléphone. Votre compte est ouvert automatiquement à l'ouverture de votre dossier, après votre premier règlement.</p>
+  <h3>Pourquoi des frais de traitement de dossier ?</h3>
+  <p>Ils lancent l'étude de votre dossier par le cabinet (25 000 FCFA pour une création, à ce jour). Ils ne s'ajoutent pas au prix : ils sont déduits du total de votre proforma. Vous les réglez par mobile money juste après l'envoi de votre demande, ou en espèces au cabinet.</p>
+  <h3>À quoi sert mon code de dossier ?</h3>
+  <p>Il figure dans l'accusé de réception de votre demande. Si vous déposez une nouvelle demande pour le même projet, saisissez-le : elle rejoint votre dossier, et les frais déjà versés sont déduits.</p>
+  <h3>Quelles pièces dois-je préparer ?</h3>
+  <p>Une pièce d'identité pour chaque associé et pour le gérant, l'adresse précise du futur siège, trois propositions de nom, le plan de localisation du futur siège (et vos statuts si vous en avez déjà), un extrait de casier judiciaire du gérant de moins de trois mois. Pas de bail à ce stade : il se signe au nom de la société une fois celle-ci créée. La liste exacte de votre dossier s'affiche dans « Ma création ». Inutile de tout réunir avant de commencer.</p>
+  <h3>L'estimation est-elle un engagement ?</h3>
+  <p>Non. C'est une estimation indicative et gratuite. Le prix définitif figure sur la proposition que le cabinet vous envoie après examen de votre projet.</p>
+  <h3>Comment régler ?</h3>
+  <p>Par mobile money, depuis la page de votre proposition ou l'onglet Honoraires : vous validez la demande sur votre téléphone. Ou au guichet du cabinet, en espèces ou par virement. Une proposition se règle en une ou plusieurs fois : le cabinet commence dès que la part de démarrage est versée (70 % du total par défaut, frais de traitement compris ; la page de la proposition indique la somme exacte). Dans tous les cas, la page se met à jour quand le règlement est constaté.</p>
+  <h3>Vais-je recevoir un reçu de mes versements ?</h3>
+  <p>Oui, à chaque versement de votre création d'entreprise : frais de traitement, tranche ou pénalité, par mobile money comme au guichet. Le courriel « Reçu de votre versement de … FCFA » arrive à l'adresse électronique de votre demande, avec le reçu en PDF joint ; il indique ce qui reste à régler. Si vous n'avez pas donné d'adresse, demandez votre reçu à la caisse du cabinet.</p>
+  <h3>J'ai perdu mon lien de suivi.</h3>
+  <p>Connectez-vous à votre espace client : « Ma création » montre la même chose. Sinon, appelez le cabinet, qui vous le renvoie à votre adresse.</p>
+  <h3>Je n'ai pas reçu le courriel pour choisir mon mot de passe.</h3>
+  <p>Vérifiez vos courriers indésirables. Sinon, appelez votre chargé de clientèle : il vous renvoie le lien à l'adresse connue du cabinet. Le lien ne fonctionne qu'une fois ; s'il a expiré, utilisez « Mot de passe oublié ? ».</p>
+  <h3>Puis-je payer mes impôts ou la CNPS depuis l'espace ?</h3>
+  <p>Pas encore. Réglez au guichet de votre centre des impôts ou de la CNPS, puis envoyez la quittance dans la fiche de l'échéance. Si vous avez confié ce paiement au cabinet, remettez-lui les fonds : il paie pour vous.</p>
+  <h3>Ma quittance a été refusée.</h3>
+  <p>Le motif est écrit dans la fiche de l'échéance. Envoyez une nouvelle quittance lisible et complète au même endroit.</p>
+  <h3>Que se passe-t-il si je ne règle pas mes honoraires ?</h3>
+  <p>Vous êtes prévenu par courriel, puis un bandeau annonce la date de suspension quinze jours avant. Trois mois après l'échéance impayée la plus ancienne, l'accès à votre espace est suspendu, sauf la page des honoraires ; le cabinet continue de suivre votre dossier. L'accès se rouvre dès le règlement.</p>
+  <h3>Comment obtenir mon attestation d'adhésion ?</h3>
+  <p>Dans votre espace, onglet Entreprise, section « Votre attestation d'adhésion » : « Télécharger mon attestation (PDF) ». Elle est datée du jour de son téléchargement.</p>
+  <h3>Puis-je modifier l'adresse ou le gérant de mon entreprise ?</h3>
+  <p>Pas directement : utilisez « Signaler un changement » dans l'onglet Entreprise. Le cabinet fait les démarches et met la fiche à jour.</p>
+  <h3>Le site marche-t-il sur téléphone ?</h3>
+  <p>Oui. Le site et l'espace client s'adaptent aux écrans de téléphone. Le cabinet propose aussi une application Android pour envoyer vos pièces, même sans réseau : en attendant l'ouverture de son téléchargement sur le site, demandez le lien d'installation à votre chargé de clientèle.</p>
+</section>
+
+<!-- ═════════════════════════ CONTACTS ═════════════════════════ -->
+<section class="suite" id="contacts">
+  <h2 style="font-size:17pt">Pour nous joindre</h2>
+  <div class="contacts">
+    <div class="contact"><b>WhatsApp</b><span>699 902 184</span><p>Le canal le plus utilisé par nos clients.</p></div>
+    <div class="contact"><b>Téléphone</b><span>+237 233 42 48 47</span><p>Standard du cabinet, aux heures d'ouverture. Autres lignes : +237 699 902 184, +237 676 887 686.</p></div>
+    <div class="contact"><b>Courriel</b><span>contact@cga-brcgroup.com</span><p>Pour les demandes détaillées et les pièces jointes.</p></div>
+    <div class="contact"><b>Votre interlocuteur</b><span>Dans votre espace</span><p>Onglet Entreprise, « Votre chargé(e) de clientèle », bouton Écrire.</p></div>
+  </div>
+  <p>CGA Broad Range Consulting Group, cabinet comptable, d'audit et de conseil agréé par le ministre des Finances (arrêté n° 00000048/MINFI/DGI du 28 janvier 2020). Bureau à Douala.</p>
+</section>
+
+<!-- ═════════════════════════ GLOSSAIRE ═════════════════════════ -->
+<section class="chapitre" id="glossaire">
+  <div class="chapitre__tete"><h1>Petit glossaire</h1></div>
+  <dl class="glossaire">
+    <div><dt>CGA</dt><dd>Centre de gestion agréé : structure agréée par le ministre des Finances qui assiste les petites entreprises adhérentes dans leur gestion et leurs obligations fiscales.</dd></div>
+    <div><dt>Adhérent</dt><dd>Entreprise inscrite au centre de gestion agréé et suivie par le cabinet.</dd></div>
+    <div><dt>Proposition, proforma</dt><dd>Le devis chiffré que le cabinet vous envoie avant tout engagement. Vous l'acceptez en ligne.</dd></div>
+    <div><dt>Justificatif, pièce</dt><dd>Facture, relevé, reçu ou tout document qui prouve une opération de votre entreprise.</dd></div>
+    <div><dt>Échéance</dt><dd>Date limite d'une déclaration ou d'un paiement à l'administration (impôts, CNPS).</dd></div>
+    <div><dt>Quittance</dt><dd>Reçu délivré par l'administration quand vous payez un impôt ou une cotisation.</dd></div>
+    <div><dt>Mandat de paiement</dt><dd>Accord par lequel vous confiez au cabinet le paiement d'une obligation : vous lui remettez les fonds, il paie l'administration.</dd></div>
+    <div><dt>Frais de traitement de dossier</dt><dd>Versement demandé à l'envoi d'une demande de création, qui lance l'étude du dossier ; il est déduit du total de la proforma.</dd></div>
+    <div><dt>Code de dossier</dt><dd>Code reçu par courriel avec l'accusé de réception (par exemple K7M4-Q2XP), qui rattache une nouvelle demande à votre dossier.</dd></div>
+    <div><dt>Seuil de démarrage</dt><dd>La part du total de la proforma (70 % par défaut) qui, une fois versée, fait démarrer votre dossier de création ; les frais de traitement versés y comptent.</dd></div>
+    <div><dt>Tranche</dt><dd>Une partie du montant d'une proforma, réglée séparément ; plusieurs tranches soldent la proposition.</dd></div>
+    <div><dt>Attestation d'adhésion</dt><dd>Document PDF du Centre qui atteste que votre adhésion est en cours, à présenter à votre centre des impôts ou à un fournisseur.</dd></div>
+    <div><dt>Honoraires</dt><dd>Ce que vous payez au cabinet pour ses services, selon votre contrat.</dd></div>
+    <div><dt>Mobile money</dt><dd>Paiement depuis votre compte de téléphone mobile : vous validez la demande avec votre code secret.</dd></div>
+    <div><dt>TVA</dt><dd>Taxe sur la valeur ajoutée, facturée à vos clients et reversée chaque mois.</dd></div>
+    <div><dt>CNPS</dt><dd>Caisse nationale de prévoyance sociale : elle reçoit les cotisations sociales de vos salariés.</dd></div>
+    <div><dt>DSF</dt><dd>Déclaration statistique et fiscale : la déclaration annuelle de l'entreprise, déposée à la DGI après la clôture de l'exercice.</dd></div>
+    <div><dt>DGI</dt><dd>Direction générale des impôts.</dd></div>
+    <div><dt>NIU</dt><dd>Numéro d'identifiant unique de l'entreprise auprès de l'administration fiscale.</dd></div>
+    <div><dt>RCCM</dt><dd>Registre du commerce et du crédit mobilier : l'immatriculation de votre société.</dd></div>
+    <div><dt>CFLP</dt><dd>Centre de fiscalité locale et des particuliers : le centre des impôts de rattachement de nombreuses petites entreprises.</dd></div>
+    <div><dt>CFCE</dt><dd>Centre de formalités de création d'entreprises, le guichet unique où le dossier de création est déposé.</dd></div>
+    <div><dt>Régime fiscal</dt><dd>La façon dont votre entreprise est imposée (impôt général synthétique ou IGS, réel simplifié, réel), selon son chiffre d'affaires.</dd></div>
+    <div><dt>Exercice</dt><dd>L'année comptable de l'entreprise, le plus souvent du 1er janvier au 31 décembre.</dd></div>
+  </dl>
+</section>
+
+</body>
+</html>
